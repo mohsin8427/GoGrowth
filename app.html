@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoGrowth — Your Tech & AI Partner in Hyderabad | Business Growth Platform</title>
+    <meta name="description"
+        content="GoGrowth helps small businesses in Hyderabad grow with websites, WhatsApp automation, AI tools & digital setup. No computer needed — works on your smartphone.">
+    <meta name="keywords"
+        content="business growth services Hyderabad, small business digital setup, WhatsApp automation India, AI tools for small business, digital marketing Hyderabad">
+    <meta property="og:title" content="GoGrowth — Your Tech & AI Partner">
+    <meta property="og:description"
+        content="Grow your business with professional digital setup, automation & AI tools. Made for non-technical small business owners.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #FF003C;
+            --red-dark: #E00034;
+            --red-deep: #8B001F;
+            --accent1: #FF4D73;
+            --accent2: #FF6A8F;
+            --accent3: #F9A1B5;
+            --white: #FFFFFF;
+            --off-white: #F2F2F2;
+            --light-gray: #E6E6E6;
+            --text-dark: #2B0A0A;
+            --text-mid: #555555;
+            --green: #25D366;
+            --green-dark: #1DA851;
+            --gradient: linear-gradient(135deg, #FF003C, #8B001F);
+            --radius: 16px;
+            --shadow: 0 8px 32px rgba(255, 0, 60, 0.12);
+            --shadow-lg: 0 20px 60px rgba(255, 0, 60, 0.18);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Clash Display', sans-serif;
+            line-height: 1.1;
+        }
+
+        /* ─── SCROLL ANIMATIONS ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s cubic-bezier(.22, 1, .36, 1), transform 0.7s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-d1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-d2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-d3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-d4 {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-d5 {
+            transition-delay: 0.5s;
+        }
+
+        .reveal-d6 {
+            transition-delay: 0.6s;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 0, 60, 0.08);
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 24px rgba(255, 0, 60, 0.08);
+        }
+
+        .nav-logo {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(255, 0, 60, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ─── HERO ─── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 5% 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(135deg, #fff8f9 0%, #fff 50%, #fff3f5 100%);
+        }
+
+        /* animated gradient blob */
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.18;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+
+        .hero-blob-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--red);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .hero-blob-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent2);
+            bottom: -100px;
+            left: -50px;
+            animation-delay: 3s;
+        }
+
+        .hero-blob-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--red-deep);
+            top: 30%;
+            right: 20%;
+            animation-delay: 5s;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: scale(1) translate(0, 0);
+            }
+
+            33% {
+                transform: scale(1.08) translate(20px, -20px);
+            }
+
+            66% {
+                transform: scale(0.95) translate(-15px, 15px);
+            }
+        }
+
+        /* floating shapes */
+        .shape {
+            position: absolute;
+            opacity: 0.06;
+            animation: shapeFloat 6s ease-in-out infinite;
+        }
+
+        .shape-circle {
+            border-radius: 50%;
+            background: var(--red);
+        }
+
+        .shape-ring {
+            border-radius: 50%;
+            border: 3px solid var(--red);
+            background: transparent;
+            opacity: 0.1;
+        }
+
+        .shape-dot {
+            border-radius: 50%;
+            background: var(--red);
+            width: 8px;
+            height: 8px;
+            opacity: 0.2;
+        }
+
+        @keyframes shapeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 60, 0.07);
+            border: 1px solid rgba(255, 0, 60, 0.15);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--red);
+            margin-bottom: 1.5rem;
+            animation: heroFadeUp 0.8s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .hero-badge span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--red);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.4)
+            }
+        }
+
+        .hero-h1 {
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.2rem;
+            animation: heroFadeUp 0.8s 0.15s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .hero-h1 .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            animation: heroFadeUp 0.8s 0.3s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: heroFadeUp 0.8s 0.45s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            animation: ctaPulse 3s ease-in-out infinite;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 16px 40px rgba(255, 0, 60, 0.35);
+            animation: none;
+        }
+
+        @keyframes ctaPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.3)
+            }
+
+            50% {
+                box-shadow: 0 0 0 12px rgba(255, 0, 60, 0)
+            }
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--light-gray);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--red);
+            color: var(--red);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            animation: heroFadeUp 0.8s 0.6s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .hero-phone-mockup {
+            width: 280px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 30px 80px rgba(255, 0, 60, 0.2), 0 8px 24px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-top {
+            height: 36px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone-notch {
+            width: 60px;
+            height: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .phone-body {
+            padding: 1rem;
+        }
+
+        .phone-card {
+            background: var(--off-white);
+            border-radius: 12px;
+            padding: 0.8rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .phone-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .phone-text {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .phone-sub {
+            font-size: 0.6rem;
+            color: var(--text-mid);
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 90px 5%;
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--red);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-h2 {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .section-sub.center {
+            margin: 0 auto;
+        }
+
+        /* ─── PROBLEM / SOLUTION ─── */
+        #problem {
+            background: var(--text-dark);
+            color: white;
+        }
+
+        #problem .section-tag {
+            color: var(--accent2);
+        }
+
+        #problem .section-h2 {
+            color: white;
+        }
+
+        #problem .section-sub {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 3rem 0;
+        }
+
+        .pain-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .pain-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px);
+        }
+
+        .pain-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .pain-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.4rem;
+        }
+
+        .pain-desc {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.6;
+        }
+
+        .solution-banner {
+            background: var(--gradient);
+            border-radius: var(--radius);
+            padding: 3rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .solution-banner h3 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .solution-banner p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ─── FEATURES ─── */
+        #features {
+            background: var(--off-white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.4rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+            transform-origin: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon-wrap {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, rgba(255, 0, 60, 0.08), rgba(139, 0, 31, 0.08));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .feature-card:hover .feature-icon-wrap {
+            background: var(--gradient);
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .feature-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .feature-desc {
+            font-size: 0.88rem;
+            color: var(--text-mid);
+            line-height: 1.65;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: rgba(255, 0, 60, 0.07);
+            color: var(--red);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 50px;
+            margin-top: 0.8rem;
+        }
+
+        /* ─── HOW IT WORKS ─── */
+        #how {
+            background: white;
+        }
+
+        .steps-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--light-gray);
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 24px rgba(255, 0, 60, 0.25);
+        }
+
+        .step-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        /* ─── BENEFITS ─── */
+        #benefits {
+            background: var(--off-white);
+        }
+
+        .benefits-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .benefit-item:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow);
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .benefit-text p {
+            font-size: 0.84rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        .benefits-visual {
+            background: var(--gradient);
+            border-radius: 24px;
+            padding: 2.5rem;
+            color: white;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-top: 0.2rem;
+        }
+
+        /* ─── TRUST ─── */
+        #trust {
+            background: white;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.4rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: var(--off-white);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .stars {
+            color: #FFB700;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-size: 0.92rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .author-name {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .author-biz {
+            font-size: 0.78rem;
+            color: var(--text-mid);
+        }
+
+        .trust-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--off-white);
+            border-radius: var(--radius);
+        }
+
+        .trust-logo {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--light-gray);
+            transition: color 0.2s;
+        }
+
+        .trust-logo:hover {
+            color: var(--text-mid);
+        }
+
+        /* ─── PARTNER PROMISE ─── */
+        #promise {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+        }
+
+        #promise .section-h2 {
+            color: white;
+        }
+
+        #promise .section-sub {
+            color: rgba(255, 255, 255, 0.65);
+            margin: 0 auto 2.5rem;
+        }
+
+        .promise-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 2.5rem 0;
+        }
+
+        .promise-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            transition: background 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .promise-card:hover {
+            background: rgba(255, 0, 60, 0.1);
+            border-color: var(--red);
+            transform: translateY(-6px);
+        }
+
+        .promise-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .promise-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .promise-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.65;
+        }
+
+        /* ─── CTA SECTION ─── */
+        #cta {
+            background: var(--off-white);
+            text-align: center;
+        }
+
+        .cta-box {
+            background: var(--gradient);
+            border-radius: 28px;
+            padding: 4rem 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-box h2 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--red);
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 1rem;
+        }
+
+        .btn-green:hover {
+            background: var(--green-dark);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 16px 40px rgba(37, 211, 102, 0.3);
+        }
+
+        /* ─── CONTACT ─── */
+        #contact {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 0, 60, 0.07);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-mid);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 2px;
+        }
+
+        .contact-text p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            background: var(--off-white);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(255, 0, 60, 0.08);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        /* ─── FAQ ─── */
+        #faq {
+            background: var(--off-white);
+        }
+
+        .faq-list {
+            max-width: 720px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .faq-q {
+            padding: 1.3rem 1.5rem;
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.2s;
+            user-select: none;
+        }
+
+        .faq-q:hover {
+            color: var(--red);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(.22, 1, .36, 1), padding 0.3s;
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 200px;
+            padding: 0 1.5rem 1.3rem;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand .nav-logo {
+            font-size: 1.6rem;
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+            margin-top: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: white;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .social-btn:hover {
+            background: var(--red);
+            transform: translateY(-3px);
+        }
+
+        .footer-col h5 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.83rem;
+            color: rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        /* ─── WHATSAPP BUTTON ─── */
+        .wa-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 2000;
+            width: 60px;
+            height: 60px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            animation: waBounce 2s ease-in-out infinite;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+            animation: none;
+        }
+
+        .wa-tooltip {
+            position: absolute;
+            right: 72px;
+            background: var(--text-dark);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+        }
+
+        .wa-float:hover .wa-tooltip {
+            opacity: 1;
+            transform: none;
+        }
+
+        @keyframes waBounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            30% {
+                transform: translateY(-8px)
+            }
+
+            60% {
+                transform: translateY(-4px)
+            }
+        }
+
+        /* ─── RIPPLE ─── */
+        .ripple-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem 5%;
+                border-bottom: 1px solid var(--light-gray);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .benefits-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .steps-flow {
+                grid-template-columns: 1fr;
+            }
+
+            .step::after {
+                display: none;
+            }
+        }
+
+        /* ─── LOCATION / MAP ─── */
+        .map-embed {
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: none;
+            margin-top: 1.5rem;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--text-mid);
+            font-size: 0.9rem;
+        }
+
+        .map-placeholder p {
+            margin-top: 0.5rem;
+        }
+
+        /* Smartphone highlight */
+        .phone-highlight {
+            background: linear-gradient(135deg, rgba(255, 0, 60, 0.06), rgba(139, 0, 31, 0.06));
+            border: 1px solid rgba(255, 0, 60, 0.12);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .phone-highlight .icon {
+            font-size: 2rem;
+        }
+
+        .phone-highlight h4 {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .phone-highlight p {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── NAV ─── -->
+    <nav id="mainNav">
+        <div class="nav-logo">GoGrowth</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#trust">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo" class="nav-cta"
+            target="_blank">Free Demo →</a>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-blob hero-blob-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge"><span></span> Hyderabad's #1 Business Growth Partner</div>
+            <h1 class="hero-h1">
+                Grow Your Business.<br>
+                <span class="gradient-text">Without the Tech Headache.</span>
+            </h1>
+            <p class="hero-sub">
+                We set up your website, automate your WhatsApp, and put powerful AI tools in your hands — so you can
+                focus on what you do best.
+            </p>
+            <div class="hero-ctas">
+                <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo"
+                    class="btn-primary ripple-container" target="_blank">
+                    🚀 Get Free Demo
+                </a>
+                <a href="#features" class="btn-secondary">See What We Do ↓</a>
+            </div>
+            <div class="phone-highlight" style="margin-top: 2.5rem; max-width: 460px;">
+                <div class="icon">📱</div>
+                <div>
+                    <h4>No computer required</h4>
+                    <p>Everything works right on your smartphone. Simple as WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phone mockup -->
+        <div class="hero-visual">
+            <div class="hero-phone-mockup">
+                <div class="phone-top">
+                    <div class="phone-notch"></div>
+                </div>
+                <div class="phone-body">
+                    <div
+                        style="font-size:0.7rem;font-weight:700;color:var(--text-mid);margin-bottom:0.6rem;text-transform:uppercase;letter-spacing:0.05em;">
+                        Your Dashboard</div>
+                    <div class="phone-card">
+                        <div class="phone-icon">🌐</div>
+                        <div>
+                            <div class="phone-text">Website Live</div>
+                            <div class="phone-sub">247 visitors today</div>
+                        </div>
+                    </div>
+                    <div class="phone-card">
+                        <div class="phone-icon">💬</div>
+                        <div>
+                            <div class="phone-text">WhatsApp Bot</div>
+                            <div class="phone-sub">18 leads captured</div>
+                        </div>
+                    </div>
+                    <div class="phone-card">
+                        <div class="phone-icon">📍</div>
+                        <div>
+                            <div class="phone-text">Google Maps</div>
+                            <div class="phone-sub">★ 4.8 — 62 reviews</div>
+                        </div>
+                    </div>
+                    <div class="phone-card">
+                        <div class="phone-icon">🤖</div>
+                        <div>
+                            <div class="phone-text">AI Posts</div>
+                            <div class="phone-sub">3 scheduled today</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROBLEM → SOLUTION ─── -->
+    <section id="problem">
+        <div class="section-tag reveal">The Problem</div>
+        <h2 class="section-h2 reveal reveal-d1">Running a Business is Hard.<br>Tech Shouldn't Make It Harder.</h2>
+        <p class="section-sub reveal reveal-d2">Most small businesses in Hyderabad are losing customers online — not
+            because of their product, but because of these painful gaps:</p>
+
+        <div class="pain-grid">
+            <div class="pain-card reveal reveal-d1">
+                <div class="pain-emoji">😰</div>
+                <div class="pain-title">No Website</div>
+                <div class="pain-desc">Customers search Google and can't find you. They go to your competitor instead.
+                </div>
+            </div>
+            <div class="pain-card reveal reveal-d2">
+                <div class="pain-emoji">📵</div>
+                <div class="pain-title">Missed Enquiries</div>
+                <div class="pain-desc">You're busy with work. By the time you reply on WhatsApp, the customer is gone.
+                </div>
+            </div>
+            <div class="pain-card reveal reveal-d3">
+                <div class="pain-emoji">😤</div>
+                <div class="pain-title">Tech Overwhelm</div>
+                <div class="pain-desc">Too many apps. Too many passwords. Too much confusion. You didn't sign up for
+                    this.</div>
+            </div>
+            <div class="pain-card reveal reveal-d4">
+                <div class="pain-emoji">💸</div>
+                <div class="pain-title">Wasted Ad Budget</div>
+                <div class="pain-desc">Running Instagram ads without a proper setup is like filling a leaky bucket.
+                </div>
+            </div>
+        </div>
+
+        <div class="solution-banner reveal">
+            <h3>GoGrowth fixes all of this — in one simple partnership.</h3>
+            <p>We don't sell you software and leave. We become your dedicated Tech & AI team, so you never have to
+                figure it out alone.</p>
+        </div>
+    </section>
+
+    <!-- ─── FEATURES ─── -->
+    <section id="features">
+        <div class="center">
+            <div class="section-tag reveal">Everything You Need</div>
+            <h2 class="section-h2 reveal reveal-d1">7 Powerful Tools.<br>One Affordable Plan.</h2>
+            <p class="section-sub center reveal reveal-d2">All set up for you. All running on your phone. All designed
+                to bring more customers to your door.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal reveal-d1">
+                <div class="feature-icon-wrap">🌐</div>
+                <div class="feature-title">Professional Website</div>
+                <div class="feature-desc">A clean, fast website built for your business. Ranks on Google. Works
+                    perfectly on mobile. Looks like you invested lakhs.</div>
+                <div class="feature-badge">SEO Ready</div>
+            </div>
+            <div class="feature-card reveal reveal-d2">
+                <div class="feature-icon-wrap">📍</div>
+                <div class="feature-title">Google Business + Maps</div>
+                <div class="feature-desc">Show up when customers search "near me." Collect reviews. Build trust.
+                    Dominate local search in Hyderabad.</div>
+                <div class="feature-badge">Local SEO</div>
+            </div>
+            <div class="feature-card reveal reveal-d3">
+                <div class="feature-icon-wrap">📲</div>
+                <div class="feature-title">Social Media Automation</div>
+                <div class="feature-desc">AI creates and schedules your posts. Stay consistent on Instagram and Facebook
+                    without spending hours every day.</div>
+                <div class="feature-badge">AI Powered</div>
+            </div>
+            <div class="feature-card reveal reveal-d4">
+                <div class="feature-icon-wrap">💬</div>
+                <div class="feature-title">WhatsApp Business Setup</div>
+                <div class="feature-desc">Auto-reply bots, product catalogs, broadcast messages. Your WhatsApp becomes a
+                    24/7 salesperson.</div>
+                <div class="feature-badge">Automation</div>
+            </div>
+            <div class="feature-card reveal reveal-d1">
+                <div class="feature-icon-wrap">🤝</div>
+                <div class="feature-title">Monthly Meetup</div>
+                <div class="feature-desc">Join other local business owners every month. Share ideas, solve problems,
+                    grow together. You're not alone.</div>
+                <div class="feature-badge">Community</div>
+            </div>
+            <div class="feature-card reveal reveal-d2">
+                <div class="feature-icon-wrap">🛠️</div>
+                <div class="feature-title">Ongoing Tech Support</div>
+                <div class="feature-desc">Something broke? Need a change? WhatsApp us. We fix it fast. No support
+                    tickets, no waiting in queues.</div>
+                <div class="feature-badge">Same Day</div>
+            </div>
+            <div class="feature-card reveal reveal-d3">
+                <div class="feature-icon-wrap">🧠</div>
+                <div class="feature-title">Training + AI Learning</div>
+                <div class="feature-desc">Simple, practical training sessions. Learn how AI can save you 2–3 hours a
+                    day. No prior knowledge needed.</div>
+                <div class="feature-badge">Step by Step</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── HOW IT WORKS ─── -->
+    <section id="how">
+        <div class="center">
+            <div class="section-tag reveal">Simple Process</div>
+            <h2 class="section-h2 reveal reveal-d1">From Zero to Growing<br>in 4 Simple Steps</h2>
+            <p class="section-sub center reveal reveal-d2">No jargon. No complicated setup. We handle the hard parts.
+            </p>
+        </div>
+
+        <div class="steps-flow">
+            <div class="step reveal reveal-d1">
+                <div class="step-number">1</div>
+                <div class="step-title">Free Consultation</div>
+                <div class="step-desc">Tell us about your business. We listen, understand your goals, and suggest the
+                    best plan.</div>
+            </div>
+            <div class="step reveal reveal-d2">
+                <div class="step-number">2</div>
+                <div class="step-title">We Set Everything Up</div>
+                <div class="step-desc">Website, WhatsApp bot, Google listing, social media — all done for you within 7
+                    days.</div>
+            </div>
+            <div class="step reveal reveal-d3">
+                <div class="step-number">3</div>
+                <div class="step-title">You Go Live</div>
+                <div class="step-desc">Your digital presence is live. Customers start finding you online. Enquiries
+                    start coming in.</div>
+            </div>
+            <div class="step reveal reveal-d4">
+                <div class="step-number">4</div>
+                <div class="step-title">We Keep Growing Together</div>
+                <div class="step-desc">Monthly check-ins, fresh content, new tools, ongoing support. We grow with you,
+                    always.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── BENEFITS ─── -->
+    <section id="benefits">
+        <div class="benefits-layout">
+            <div>
+                <div class="section-tag reveal">Real Results</div>
+                <h2 class="section-h2 reveal reveal-d1">What You Get When You Grow with Us</h2>
+                <p class="section-sub reveal reveal-d2" style="margin-bottom:2rem;">Numbers that matter for your
+                    business — not vanity metrics.</p>
+
+                <div class="benefit-list">
+                    <div class="benefit-item reveal reveal-d1">
+                        <div class="benefit-icon">📈</div>
+                        <div class="benefit-text">
+                            <h4>More Customers, Less Effort</h4>
+                            <p>Your digital setup works 24/7, even while you sleep. Wake up to new enquiries every
+                                morning.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item reveal reveal-d2">
+                        <div class="benefit-icon">⏱️</div>
+                        <div class="benefit-text">
+                            <h4>Save 2–3 Hours Every Day</h4>
+                            <p>Automation handles the repetitive stuff — replies, posts, follow-ups. You focus on your
+                                customers.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item reveal reveal-d3">
+                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-text">
+                            <h4>Better ROI on Every Rupee</h4>
+                            <p>Stop wasting money on ads that don't convert. A proper digital foundation makes
+                                everything more effective.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item reveal reveal-d4">
+                        <div class="benefit-icon">🏆</div>
+                        <div class="benefit-text">
+                            <h4>Beat Your Competition</h4>
+                            <p>Most shops near you still don't have a website. You'll stand out online and become the
+                                obvious choice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal reveal-d2">
+                <div class="benefits-visual">
+                    <h3 style="font-family:'Clash Display',sans-serif;font-size:1.3rem;margin-bottom:0.5rem;">Typical
+                        Results After 90 Days</h3>
+                    <p style="font-size:0.85rem;opacity:0.75;margin-bottom:1.5rem;">Based on GoGrowth clients in
+                        Hyderabad</p>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <div class="stat-num">3×</div>
+                            <div class="stat-label">More Online Enquiries</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">5hrs</div>
+                            <div class="stat-label">Saved Per Week</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">4.7★</div>
+                            <div class="stat-label">Avg Google Rating</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">7 Days</div>
+                            <div class="stat-label">To Go Live</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:1.8rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.2);">
+                        <p style="font-size:0.85rem;opacity:0.75;margin-bottom:1rem;">Works completely on your
+                            smartphone:</p>
+                        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                            <span
+                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">✅
+                                Android</span>
+                            <span
+                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">✅
+                                iPhone</span>
+                            <span
+                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">✅
+                                No Laptop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TRUST / SOCIAL PROOF ─── -->
+    <section id="trust">
+        <div class="center">
+            <div class="section-tag reveal">Real Businesses, Real Results</div>
+            <h2 class="section-h2 reveal reveal-d1">They Trusted GoGrowth.<br>See What Happened.</h2>
+            <p class="section-sub center reveal reveal-d2">Small business owners from Hyderabad share their experience.
+            </p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card reveal reveal-d1">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"I had no website, no Google listing — nothing. GoGrowth set everything up in a
+                    week. Now I get 4–5 new customer calls every day just from Google."</p>
+                <div class="review-author">
+                    <div class="author-avatar">R</div>
+                    <div>
+                        <div class="author-name">Ravi Kumar</div>
+                        <div class="author-biz">AC Repair Shop · Kukatpally</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal reveal-d2">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"The WhatsApp automation is a game changer. Customers get instant replies even at
+                    midnight. I wake up to confirmed bookings. It's like having a 24/7 staff member."</p>
+                <div class="review-author">
+                    <div class="author-avatar">P</div>
+                    <div>
+                        <div class="author-name">Priya Reddy</div>
+                        <div class="author-biz">Beauty Parlour · Himayatnagar</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal reveal-d3">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"I'm not a tech person at all. But everything they gave me works on my phone. The
+                    training was simple and in Telugu. I feel confident managing my business online now."</p>
+                <div class="review-author">
+                    <div class="author-avatar">S</div>
+                    <div>
+                        <div class="author-name">Suresh Babu</div>
+                        <div class="author-biz">Tiffin Centre · Ameerpet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="trust-logos reveal">
+            <span class="trust-logo">Google Partner</span>
+            <span class="trust-logo">Meta Business</span>
+            <span class="trust-logo">WhatsApp Business</span>
+            <span class="trust-logo">Startup India</span>
+            <span class="trust-logo">Make in India</span>
+        </div>
+    </section>
+
+    <!-- ─── PARTNER PROMISE ─── -->
+    <section id="promise">
+        <div class="section-tag reveal" style="color:var(--accent2)">Our Commitment</div>
+        <h2 class="section-h2 reveal reveal-d1">We're Not a Vendor.<br>We're Your Tech Partner.</h2>
+        <p class="section-sub reveal reveal-d2">The difference? We don't disappear after setup. We stay by your side,
+            every month, every step.</p>
+
+        <div class="promise-cards">
+            <div class="promise-card reveal reveal-d1">
+                <div class="promise-icon">🤝</div>
+                <div class="promise-title">Always Available</div>
+                <div class="promise-desc">WhatsApp us anytime. We respond same day. No support tickets, no phone menus.
+                </div>
+            </div>
+            <div class="promise-card reveal reveal-d2">
+                <div class="promise-icon">🔄</div>
+                <div class="promise-title">Monthly Updates</div>
+                <div class="promise-desc">We review your progress every month and suggest improvements. You're always
+                    moving forward.</div>
+            </div>
+            <div class="promise-card reveal reveal-d3">
+                <div class="promise-icon">📱</div>
+                <div class="promise-title">Phone-First Always</div>
+                <div class="promise-desc">Every tool, every update, every report — accessible from your smartphone. No
+                    laptop ever needed.</div>
+            </div>
+            <div class="promise-card reveal reveal-d4">
+                <div class="promise-icon">🌱</div>
+                <div class="promise-title">Grows With You</div>
+                <div class="promise-desc">As your business grows, your digital setup grows with it. New tools, new
+                    strategies, same partner.</div>
+            </div>
+        </div>
+
+        <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20to%20know%20more" class="btn-primary"
+            target="_blank" style="animation:ctaPulse 3s infinite;">Talk to a Partner →</a>
+    </section>
+
+    <!-- ─── CTA SECTION ─── -->
+    <section id="cta">
+        <div class="cta-box reveal">
+            <h2>Ready to Grow Your Business Online?</h2>
+            <p>Book a free 30-minute consultation. No sales pressure, no commitment. Just honest advice on how to grow
+                your business.</p>
+            <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo"
+                class="btn-white ripple-container" target="_blank">🚀 Book Free Demo</a>
+            <a href="https://wa.me/919000000000" class="btn-green ripple-container" target="_blank">💬 WhatsApp Us
+                Now</a>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section id="contact">
+        <div class="section-tag reveal">Get In Touch</div>
+        <h2 class="section-h2 reveal reveal-d1">Let's Talk About<br>Your Business</h2>
+
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <h3>We're based in Hyderabad.<br>Serving businesses across Telangana.</h3>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-text">
+                        <span>Address</span>
+                        <p>Hyderabad, Telangana — 500001</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-text">
+                        <span>WhatsApp / Call</span>
+                        <p>+91 90000 00000</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-text">
+                        <span>Email</span>
+                        <p>hello@gogrowth.in</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-text">
+                        <span>Working Hours</span>
+                        <p>Mon – Sat, 9 AM – 7 PM</p>
+                    </div>
+                </div>
+
+                <!-- Map placeholder -->
+                <div class="map-embed">
+                    <div class="map-placeholder">
+                        <div style="font-size:2rem;">📍</div>
+                        <p style="font-weight:600;">GoGrowth — Hyderabad</p>
+                        <p style="font-size:0.8rem;margin-top:0.3rem;color:var(--text-mid);">Embed your Google Maps
+                            iframe here</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form reveal reveal-d2">
+                <h4 style="font-family:'Clash Display',sans-serif;font-size:1.1rem;margin-bottom:1.5rem;">Send Us a
+                    Message</h4>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="e.g. Ravi Kumar">
+                </div>
+                <div class="form-group">
+                    <label>Phone / WhatsApp Number</label>
+                    <input type="tel" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label>Type of Business</label>
+                    <select>
+                        <option>Select your business type</option>
+                        <option>Shop / Retail</option>
+                        <option>Food / Restaurant</option>
+                        <option>Service Provider</option>
+                        <option>Professional (Doctor, CA, etc.)</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea placeholder="Tell us about your business and what you need help with..."></textarea>
+                </div>
+                <button class="btn-primary ripple-container" style="width:100%;justify-content:center;"
+                    onclick="handleFormSubmit(this)">
+                    Send Message 🚀
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section id="faq">
+        <div class="center">
+            <div class="section-tag reveal">FAQ</div>
+            <h2 class="section-h2 reveal reveal-d1">Questions? We Have Answers.</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item reveal reveal-d1">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    How can I grow my business online in Hyderabad?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">The fastest way is to start with a professional website and a properly set up Google
+                    Business profile. When customers search for services near them, they'll find you first. GoGrowth
+                    sets this up for you in just 7 days, so you can start getting online enquiries immediately.</div>
+            </div>
+            <div class="faq-item reveal reveal-d2">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Do I need a computer or any technical knowledge?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Absolutely not. Everything GoGrowth sets up works perfectly on your smartphone —
+                    Android or iPhone. We've designed the whole experience for non-technical business owners. If you can
+                    use WhatsApp, you can use everything we provide.</div>
+            </div>
+            <div class="faq-item reveal reveal-d3">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    What services are included in GoGrowth?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">GoGrowth includes 7 services: Professional Website, Google Business + Maps setup,
+                    Social Media Automation, WhatsApp Business with auto-reply bots, Monthly Business Meetup, Ongoing
+                    Tech Support, and AI Training sessions. All in one monthly plan.</div>
+            </div>
+            <div class="faq-item reveal reveal-d4">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    How long does it take to set everything up?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">We typically complete the full setup within 7 working days. Your website goes live,
+                    your Google listing gets verified, and your WhatsApp automation is running — all within a week of
+                    joining.</div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Can GoGrowth help with WhatsApp automation for my business?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">Yes! We set up WhatsApp Business with automated reply bots, a product/service
+                    catalog, and broadcast messaging. Your WhatsApp becomes a 24/7 customer service and sales tool —
+                    responding to customers even when you're busy or sleeping.</div>
+            </div>
+            <div class="faq-item reveal reveal-d1">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Is there a long-term contract I need to sign?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">No long-term lock-in. GoGrowth works on a monthly basis. We earn your loyalty every
+                    month by delivering results. Book a free demo first and see if it's right for you — completely no
+                    pressure.</div>
+            </div>
+            <div class="faq-item reveal reveal-d2">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    What kind of businesses does GoGrowth work with?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-a">We work with all types of small and medium businesses in Hyderabad — shops, salons,
+                    restaurants, repair services, coaching centres, doctors, consultants, and more. If you have
+                    customers, we can help you get more of them online.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="nav-logo">GoGrowth</div>
+                <p class="footer-desc">Your Tech & AI Partner for business growth in Hyderabad. We make digital simple,
+                    powerful, and accessible for every business owner.</p>
+                <div class="footer-social">
+                    <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+                    <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+                    <a class="social-btn" href="https://wa.me/919000000000" target="_blank" aria-label="WhatsApp">💬</a>
+                    <a class="social-btn" href="#" aria-label="YouTube">▶️</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <ul class="footer-links">
+                    <li><a href="#features">Website Setup</a></li>
+                    <li><a href="#features">Google Business</a></li>
+                    <li><a href="#features">WhatsApp Automation</a></li>
+                    <li><a href="#features">Social Media</a></li>
+                    <li><a href="#features">AI Training</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul class="footer-links">
+                    <li><a href="#promise">About Us</a></li>
+                    <li><a href="#trust">Reviews</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/919000000000" target="_blank">WhatsApp Us</a></li>
+                    <li><a href="mailto:hello@gogrowth.in">hello@gogrowth.in</a></li>
+                    <li><a href="#contact">Visit Us</a></li>
+                    <li><a href="#contact">Book Demo</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 GoGrowth. All rights reserved. | Hyderabad, Telangana.</p>
+            <div style="display:flex;gap:1.5rem;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── WHATSAPP FLOAT BUTTON ─── -->
+    <a class="wa-float" href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%20want%20to%20grow%20my%20business"
+        target="_blank" aria-label="Chat on WhatsApp">
+        <span class="wa-tooltip">Chat with us!</span>
+        💬
+    </a>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script>
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('scrolled', window.scrollY > 30);
+        });
+
+        // Mobile menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+        document.querySelectorAll('#navLinks a').forEach(a => {
+            a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+
+        // FAQ toggle
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        // Ripple effect
+        document.querySelectorAll('.ripple-container').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Form submit
+        function handleFormSubmit(btn) {
+            btn.textContent = '✅ Message Sent!';
+            btn.style.background = 'linear-gradient(135deg, #25D366, #1DA851)';
+            setTimeout(() => {
+                btn.textContent = 'Send Message 🚀';
+                btn.style.background = '';
+            }, 3000);
+        }
+    </script>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "GoGrowth",
+  "description": "Business growth platform for small businesses in Hyderabad. Provides websites, WhatsApp automation, AI tools, and digital setup.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "addressCountry": "IN"
+  },
+  "telephone": "+91-90000-00000",
+  "url": "https://gogrowth.in",
+  "priceRange": "₹₹",
+  "servesCuisine": "Business Services",
+  "openingHours": "Mo-Sa 09:00-19:00",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "87"
+  }
+}
+</script>
+
+    <!-- FAQ Schema for AEO / Voice Search -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I grow my business online in Hyderabad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with a professional website and Google Business profile. GoGrowth sets this up for you in 7 days, helping you get found by local customers searching online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a computer to use GoGrowth services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything works on your smartphone. GoGrowth is designed for non-technical business owners. No laptop or computer is ever needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What services does GoGrowth include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GoGrowth includes: professional website, Google Business and Maps setup, social media automation, WhatsApp Business with bots, monthly business meetup, tech support, and AI training."
+      }
+    }
+  ]
+}
+</script>
+
+</body>
+
+</html>
