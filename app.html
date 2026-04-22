@@ -16,6 +16,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
         rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <style>
         :root {
             --red: #FF003C;
@@ -103,104 +104,171 @@
         /* ─── NAV ─── */
         nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            width: auto;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 0, 60, 0.08);
-            padding: 0 5%;
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 0 1.2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 68px;
-            transition: box-shadow 0.3s;
+            height: 72px;
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            animation: navDrop 0.6s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @keyframes navDrop {
+            from {
+                transform: translateY(-100% - 16px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         nav.scrolled {
-            box-shadow: 0 4px 24px rgba(255, 0, 60, 0.08);
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         }
 
         .nav-logo {
             font-family: 'Clash Display', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.15rem;
             font-weight: 700;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            flex: 1;
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.8rem;
             list-style: none;
+            flex: 2;
+            justify-content: center;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-mid);
-            font-weight: 500;
-            font-size: 0.92rem;
-            transition: color 0.2s;
+            color: #666666;
+            font-weight: 400;
+            font-size: 13px;
+            transition: color 0.2s ease;
         }
 
         .nav-links a:hover {
             color: var(--red);
         }
 
+        .nav-cta-wrap {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
         .nav-cta {
-            background: var(--gradient);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.4rem;
-            border-radius: 50px;
+            padding: 14px 32px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff1744 0%, #c8002d 100%);
+            color: #ffffff;
+            font-size: 14px;
             font-weight: 600;
-            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            border: none;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(255, 0, 60, 0.25),
+                0 4px 10px rgba(200, 0, 45, 0.20),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transition: all 0.25s ease;
             text-decoration: none;
         }
 
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 999px 999px 0 0;
+            pointer-events: none;
+        }
+
+        .nav-cta [data-lucide="arrow-right"] {
+            width: 16px;
+            height: 16px;
+            stroke-width: 2.5;
+            vertical-align: middle;
+        }
+
         .nav-cta:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 24px rgba(255, 0, 60, 0.3);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 30px rgba(255, 0, 60, 0.35),
+                0 6px 14px rgba(200, 0, 45, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-cta:active {
+            transform: translateY(0px) scale(0.98);
+            box-shadow: 0 6px 16px rgba(255, 0, 60, 0.20);
         }
 
         .hamburger {
             display: none;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
         }
 
         .hamburger span {
-            width: 24px;
+            width: 20px;
             height: 2px;
             background: var(--text-dark);
             border-radius: 2px;
-            transition: 0.3s;
         }
 
-        /* ─── HERO ─── */
+        /* ─── HERO & DASHBOARD (CONSOLIDATED) ─── */
         #hero {
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
+            justify-content: center;
             position: relative;
             overflow: hidden;
-            padding: 100px 5% 80px;
+            padding: 80px 5%;
         }
 
         .hero-bg {
             position: absolute;
             inset: 0;
             z-index: 0;
-            background: linear-gradient(135deg, #fff8f9 0%, #fff 50%, #fff3f5 100%);
+            background: linear-gradient(135deg, #fff8f9, #fff, #fff3f5);
+            animation: gradientShift 12s ease infinite;
+            background-size: 200% 200%;
         }
 
-        /* animated gradient blob */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         .hero-blob {
             position: absolute;
             border-radius: 50%;
@@ -210,91 +278,51 @@
         }
 
         .hero-blob-1 {
-            width: 600px;
-            height: 600px;
-            background: var(--red);
-            top: -200px;
-            right: -100px;
-            animation-delay: 0s;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--red) 0%, transparent 70%);
+            top: -100px;
+            left: -200px;
+            opacity: 0.05;
+            filter: blur(120px);
+            animation: blobFloat 20s ease-in-out infinite;
         }
 
         .hero-blob-2 {
-            width: 400px;
-            height: 400px;
-            background: var(--accent2);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent1) 0%, transparent 65%);
             bottom: -100px;
-            left: -50px;
-            animation-delay: 3s;
-        }
-
-        .hero-blob-3 {
-            width: 300px;
-            height: 300px;
-            background: var(--red-deep);
-            top: 30%;
-            right: 20%;
-            animation-delay: 5s;
+            right: -150px;
+            opacity: 0.25;
+            filter: blur(100px);
+            animation: blobFloat 15s ease-in-out infinite reverse;
         }
 
         @keyframes blobFloat {
-
-            0%,
-            100% {
-                transform: scale(1) translate(0, 0);
-            }
-
-            33% {
-                transform: scale(1.08) translate(20px, -20px);
-            }
-
-            66% {
-                transform: scale(0.95) translate(-15px, 15px);
-            }
-        }
-
-        /* floating shapes */
-        .shape {
-            position: absolute;
-            opacity: 0.06;
-            animation: shapeFloat 6s ease-in-out infinite;
-        }
-
-        .shape-circle {
-            border-radius: 50%;
-            background: var(--red);
-        }
-
-        .shape-ring {
-            border-radius: 50%;
-            border: 3px solid var(--red);
-            background: transparent;
-            opacity: 0.1;
-        }
-
-        .shape-dot {
-            border-radius: 50%;
-            background: var(--red);
-            width: 8px;
-            height: 8px;
-            opacity: 0.2;
-        }
-
-        @keyframes shapeFloat {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-20px);
-            }
+            0%, 100% { transform: scale(1) translate(0, 0); }
+            33% { transform: scale(1.08) translate(20px, -20px); }
+            66% { transform: scale(0.95) translate(-15px, 15px); }
         }
 
         .hero-content {
             position: relative;
-            z-index: 1;
-            max-width: 640px;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 60px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .hero-text-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
         }
 
         .hero-badge {
@@ -309,7 +337,13 @@
             font-weight: 600;
             color: var(--red);
             margin-bottom: 1.5rem;
-            animation: heroFadeUp 0.8s cubic-bezier(.22, 1, .36, 1) both;
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(.22, 1, .36, 1) forwards;
+        }
+
+        .hero-badge.animate {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(.22, 1, .36, 1) forwards;
         }
 
         .hero-badge span {
@@ -321,25 +355,19 @@
         }
 
         @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1)
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: scale(1.4)
-            }
+            0%, 100% { opacity: 1; transform: scale(1) }
+            50% { opacity: 0.5; transform: scale(1.4) }
         }
 
         .hero-h1 {
-            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            font-size: clamp(3rem, 4.5vw, 4rem);
             font-weight: 700;
+            line-height: 1.05;
             color: var(--text-dark);
             margin-bottom: 1.2rem;
-            animation: heroFadeUp 0.8s 0.15s cubic-bezier(.22, 1, .36, 1) both;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.12s cubic-bezier(.22, 1, .36, 1) forwards;
+            text-align: left;
         }
 
         .hero-h1 .gradient-text {
@@ -350,30 +378,144 @@
         }
 
         .hero-sub {
-            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
             color: var(--text-mid);
             line-height: 1.7;
-            margin-bottom: 2rem;
-            animation: heroFadeUp 0.8s 0.3s cubic-bezier(.22, 1, .36, 1) both;
+            margin-bottom: 2.5rem;
+            max-width: 460px;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.24s cubic-bezier(.22, 1, .36, 1) forwards;
+            text-align: left;
         }
 
         .hero-ctas {
             display: flex;
-            gap: 1rem;
+            gap: 1.2rem;
             flex-wrap: wrap;
-            animation: heroFadeUp 0.8s 0.45s cubic-bezier(.22, 1, .36, 1) both;
+            justify-content: flex-start;
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.36s cubic-bezier(.22, 1, .36, 1) forwards;
+            margin-bottom: 2rem;
         }
 
-        @keyframes heroFadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
+        .hero-phone-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 60, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--red);
+            border: 1px solid rgba(255, 0, 60, 0.1);
+            opacity: 0;
+            animation: fadeInUp 0.8s 0.48s cubic-bezier(.22, 1, .36, 1) forwards;
+        }
 
-            to {
-                opacity: 1;
-                transform: none;
-            }
+        /* ─── METRIC CARDS ─── */
+        .metric-card-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 420px;
+            margin-left: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            border-left: 4px solid var(--red);
+            border-radius: 12px;
+            padding: 1.1rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            opacity: 0;
+            transform: translateX(100px) translateY(var(--parallax-offset, 0));
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            will-change: transform, opacity;
+        }
+
+        .metric-card.visible {
+            opacity: 1;
+            transform: translateX(0) translateY(var(--parallax-offset, 0));
+        }
+
+        .metric-card:nth-child(2) { margin-left: 15px; }
+        .metric-card:nth-child(3) { margin-left: 30px; }
+        .metric-card:nth-child(4) { margin-left: 45px; }
+
+        .metric-icon-wrap {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 0, 60, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            flex-shrink: 0;
+        }
+
+        .metric-icon-wrap i {
+            width: 22px;
+            height: 22px;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 0px var(--red)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 5px rgba(255, 0, 60, 0.4)); transform: scale(1.08); }
+        }
+
+        .metric-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-value {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .growth-indicator {
+            color: #1da851;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-mid);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .dashboard-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-mid);
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .btn-primary {
@@ -394,33 +536,26 @@
         }
 
         .btn-primary:hover {
-            transform: scale(1.05) translateY(-2px);
-            box-shadow: 0 16px 40px rgba(255, 0, 60, 0.35);
+            transform: scale(1.03) translateY(-4px);
+            box-shadow: 0 20px 48px rgba(255, 0, 60, 0.3);
             animation: none;
         }
 
         @keyframes ctaPulse {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.3)
-            }
-
-            50% {
-                box-shadow: 0 0 0 12px rgba(255, 0, 60, 0)
-            }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 60, 0.2) }
+            50% { box-shadow: 0 0 0 15px rgba(255, 0, 60, 0) }
         }
 
         .btn-secondary {
-            background: transparent;
+            background: rgba(0, 0, 0, 0.03);
             color: var(--text-dark);
-            border: 2px solid var(--light-gray);
-            padding: 0.9rem 2rem;
+            border: 1px solid var(--light-gray);
+            padding: 0.9rem 2.2rem;
             border-radius: 50px;
             font-weight: 600;
             font-size: 1rem;
             cursor: pointer;
-            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+            transition: all 0.3s cubic-bezier(.22, 1, .36, 1);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -430,16 +565,27 @@
         .btn-secondary:hover {
             border-color: var(--red);
             color: var(--red);
-            transform: translateY(-2px);
+            background: white;
+            transform: scale(1.03) translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
         }
 
+        .preview-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: block;
+        }
+
+        .preview-stat {
+            font-size: 0.72rem;
+            color: var(--text-mid);
+            margin-top: 2px;
+        }
+
+        /* ─── OLD VISUAL REMOVAL ─── */
         .hero-visual {
-            position: absolute;
-            right: 5%;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 1;
-            animation: heroFadeUp 0.8s 0.6s cubic-bezier(.22, 1, .36, 1) both;
+            display: none;
         }
 
         .hero-phone-mockup {
@@ -503,6 +649,27 @@
             color: var(--text-mid);
         }
 
+        /* ─── 3D ICONS ─── */
+        .icon-3d {
+            height: 1.25em;
+            width: auto;
+            vertical-align: middle;
+            margin-right: 4px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .preview-icon .icon-3d {
+            height: 28px;
+            margin-right: 0;
+            filter: none;
+        }
+
+        .btn-primary .icon-3d,
+        .btn-secondary .icon-3d {
+            height: 1.15em;
+            margin-right: 8px;
+        }
+
         /* ─── SECTIONS ─── */
         section {
             padding: 90px 5%;
@@ -530,6 +697,7 @@
             max-width: 560px;
             line-height: 1.7;
         }
+
 
         .center {
             text-align: center;
@@ -619,22 +787,23 @@
 
         /* ─── FEATURES ─── */
         #features {
-            background: var(--off-white);
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f6 100%);
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.4rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
             margin-top: 3rem;
         }
 
         .feature-card {
             background: white;
-            border-radius: var(--radius);
-            padding: 1.8rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), box-shadow 0.3s;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s cubic-bezier(.22, 1, .36, 1);
             position: relative;
             overflow: hidden;
             cursor: default;
@@ -646,7 +815,7 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 3px;
+            height: 4px;
             background: var(--gradient);
             transform: scaleX(0);
             transition: transform 0.3s;
@@ -654,8 +823,9 @@
         }
 
         .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 48px rgba(255, 0, 60, 0.10);
+            border-color: rgba(255, 0, 60, 0.15);
         }
 
         .feature-card:hover::before {
@@ -663,21 +833,25 @@
         }
 
         .feature-icon-wrap {
-            width: 52px;
-            height: 52px;
-            background: linear-gradient(135deg, rgba(255, 0, 60, 0.08), rgba(139, 0, 31, 0.08));
-            border-radius: 12px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FF003C, #8B001F);
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
             margin-bottom: 1rem;
-            transition: background 0.3s, transform 0.3s;
+            transition: all 0.3s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .feature-icon-wrap [data-lucide] {
+            color: white;
+            stroke: white;
         }
 
         .feature-card:hover .feature-icon-wrap {
-            background: var(--gradient);
-            transform: rotate(5deg) scale(1.1);
+            transform: scale(1.12);
         }
 
         .feature-title {
@@ -696,12 +870,13 @@
 
         .feature-badge {
             display: inline-block;
-            background: rgba(255, 0, 60, 0.07);
+            background: rgba(255, 0, 60, 0.08);
             color: var(--red);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            padding: 0.25rem 0.6rem;
-            border-radius: 50px;
+            padding: 0.3rem 0.75rem;
+            border: 1px solid rgba(255, 0, 60, 0.15);
+            border-radius: 999px;
             margin-top: 0.8rem;
         }
 
@@ -818,6 +993,7 @@
             color: var(--text-mid);
             line-height: 1.6;
         }
+
 
         .benefits-visual {
             background: var(--gradient);
@@ -1423,60 +1599,6 @@
             }
         }
 
-        /* ─── RESPONSIVE ─── */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links.open {
-                display: flex;
-                flex-direction: column;
-                position: fixed;
-                top: 68px;
-                left: 0;
-                right: 0;
-                background: white;
-                padding: 1.5rem 5%;
-                border-bottom: 1px solid var(--light-gray);
-                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-            }
-
-            .hero-visual {
-                display: none;
-            }
-
-            .hero-content {
-                max-width: 100%;
-            }
-
-            .benefits-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .footer-top {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .steps-flow {
-                grid-template-columns: 1fr;
-            }
-
-            .step::after {
-                display: none;
-            }
-        }
 
         /* ─── LOCATION / MAP ─── */
         .map-embed {
@@ -1529,6 +1651,236 @@
             font-size: 0.85rem;
             color: var(--text-mid);
         }
+
+        [data-lucide] {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 1.75;
+            fill: none;
+        }
+        /* ─── BLOG SECTION ─── */
+        #blog {
+            padding: 100px 5%;
+            background: linear-gradient(180deg, #fff 0%, #fff5f6 100%);
+        }
+
+        .blog-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .blog-h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .blog-sub {
+            font-size: 1.2rem;
+            color: var(--text-mid);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border: 1px solid #ebebeb;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+            border-color: rgba(232, 0, 0, 0.15);
+        }
+
+        .blog-cover {
+            height: 180px;
+            background: linear-gradient(135deg, #e8002d, #8b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 12px 12px;
+            pointer-events: none;
+        }
+
+        .blog-cover [data-lucide] {
+            width: 40px;
+            height: 40px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blog-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--red);
+            color: white;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-excerpt {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-meta {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 1.5rem;
+            margin-top: auto;
+        }
+
+        .read-more {
+            color: var(--red);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+            position: relative;
+            width: fit-content;
+        }
+
+        .read-more::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--red);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover .read-more::after {
+            transform: scaleX(1);
+        }
+
+        .blog-card:hover .read-more {
+            gap: 10px;
+        }
+
+        @media (max-width: 991px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-text-col {
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-h1, .hero-sub {
+                text-align: center;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .dashboard-preview {
+                transform: none;
+            }
+
+            .dashboard-preview-wrap {
+                animation: float 6s ease-in-out infinite;
+                margin-top: 2rem;
+            }
+
+            @keyframes float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-15px); }
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem 5%;
+                border-bottom: 1px solid var(--light-gray);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            }
+            .hero-content { max-width: 100%; }
+            .benefits-layout, .contact-grid, .footer-top, .steps-flow { grid-template-columns: 1fr; gap: 2rem; }
+            .step::after { display: none; }
+            .blog-h1 { font-size: 2.5rem; }
+            #blog { padding: 60px 5%; }
+        }
     </style>
 </head>
 
@@ -1541,11 +1893,14 @@
             <li><a href="#features">Features</a></li>
             <li><a href="#how">How It Works</a></li>
             <li><a href="#trust">Reviews</a></li>
+            <li><a href="#blog">Blog</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo" class="nav-cta"
-            target="_blank">Free Demo →</a>
+        <div class="nav-cta-wrap">
+            <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo" class="nav-cta"
+                target="_blank">Free Demo <i data-lucide="arrow-right"></i></a>
+        </div>
         <div class="hamburger" id="hamburger" onclick="toggleMenu()">
             <span></span><span></span><span></span>
         </div>
@@ -1556,71 +1911,72 @@
         <div class="hero-bg"></div>
         <div class="hero-blob hero-blob-1"></div>
         <div class="hero-blob hero-blob-2"></div>
-        <div class="hero-blob hero-blob-3"></div>
 
         <div class="hero-content">
-            <div class="hero-badge"><span></span> Hyderabad's #1 Business Growth Partner</div>
-            <h1 class="hero-h1">
-                Grow Your Business.<br>
-                <span class="gradient-text">Without the Tech Headache.</span>
-            </h1>
-            <p class="hero-sub">
-                We set up your website, automate your WhatsApp, and put powerful AI tools in your hands — so you can
-                focus on what you do best.
-            </p>
-            <div class="hero-ctas">
-                <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo"
-                    class="btn-primary ripple-container" target="_blank">
-                    🚀 Get Free Demo
-                </a>
-                <a href="#features" class="btn-secondary">See What We Do ↓</a>
-            </div>
-            <div class="phone-highlight" style="margin-top: 2.5rem; max-width: 460px;">
-                <div class="icon">📱</div>
-                <div>
-                    <h4>No computer required</h4>
-                    <p>Everything works right on your smartphone. Simple as WhatsApp.</p>
+            <div class="hero-text-col">
+                <div class="hero-badge"><span></span> Hyderabad's #1 Business Growth Partner</div>
+                <h1 class="hero-h1">
+                    Grow Your Business.<br>
+                    <span class="gradient-text">Without the Tech Headache.</span>
+                </h1>
+                <p class="hero-sub">
+                    We set up your website, automate your WhatsApp, and put powerful AI tools in your hands — so you can
+                    focus on what you do best.
+                </p>
+                <div class="hero-ctas">
+                    <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo"
+                        class="btn-primary ripple-container" target="_blank">
+                        <i data-lucide="rocket"></i> Get Free Demo
+                    </a>
+                    <a href="#features" class="btn-secondary">
+                        <i data-lucide="arrow-right"></i> See What We Do
+                    </a>
                 </div>
-            </div>
-        </div>
 
-        <!-- Phone mockup -->
-        <div class="hero-visual">
-            <div class="hero-phone-mockup">
-                <div class="phone-top">
-                    <div class="phone-notch"></div>
+                <div class="hero-phone-highlight">
+                    <i data-lucide="monitor"></i> No computer required — works on your smartphone.
                 </div>
-                <div class="phone-body">
-                    <div
-                        style="font-size:0.7rem;font-weight:700;color:var(--text-mid);margin-bottom:0.6rem;text-transform:uppercase;letter-spacing:0.05em;">
-                        Your Dashboard</div>
-                    <div class="phone-card">
-                        <div class="phone-icon">🌐</div>
-                        <div>
-                            <div class="phone-text">Website Live</div>
-                            <div class="phone-sub">247 visitors today</div>
-                        </div>
+            </div>
+
+            <div class="metric-card-container" id="metricContainer">
+                <!-- Card 1 -->
+                <div class="metric-card">
+                    <div class="metric-icon-wrap">
+                        <i data-lucide="globe"></i>
                     </div>
-                    <div class="phone-card">
-                        <div class="phone-icon">💬</div>
-                        <div>
-                            <div class="phone-text">WhatsApp Bot</div>
-                            <div class="phone-sub">18 leads captured</div>
-                        </div>
+                    <div class="metric-content">
+                        <div class="metric-value">247 <span class="growth-indicator"><i data-lucide="trending-up" style="width:14px;height:14px;"></i></span></div>
+                        <div class="metric-label">Visitors Today</div>
                     </div>
-                    <div class="phone-card">
-                        <div class="phone-icon">📍</div>
-                        <div>
-                            <div class="phone-text">Google Maps</div>
-                            <div class="phone-sub">★ 4.8 — 62 reviews</div>
-                        </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="metric-card">
+                    <div class="metric-icon-wrap">
+                        <i data-lucide="message-circle"></i>
                     </div>
-                    <div class="phone-card">
-                        <div class="phone-icon">🤖</div>
-                        <div>
-                            <div class="phone-text">AI Posts</div>
-                            <div class="phone-sub">3 scheduled today</div>
-                        </div>
+                    <div class="metric-content">
+                        <div class="metric-value">18 <span class="growth-indicator"><i data-lucide="trending-up" style="width:14px;height:14px;"></i></span></div>
+                        <div class="metric-label">Leads Captured</div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="metric-card">
+                    <div class="metric-icon-wrap">
+                        <i data-lucide="star"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value">4.8 <span class="growth-indicator"><i data-lucide="trending-up" style="width:14px;height:14px;"></i></span></div>
+                        <div class="metric-label">Google Rating</div>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="metric-card">
+                    <div class="metric-icon-wrap">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value">3 <span class="growth-indicator"><i data-lucide="trending-up" style="width:14px;height:14px;"></i></span></div>
+                        <div class="metric-label">AI Posts Scheduled</div>
                     </div>
                 </div>
             </div>
@@ -1636,25 +1992,33 @@
 
         <div class="pain-grid">
             <div class="pain-card reveal reveal-d1">
-                <div class="pain-emoji">😰</div>
+                <div class="pain-emoji">
+                    <i data-lucide="monitor"></i>
+                </div>
                 <div class="pain-title">No Website</div>
                 <div class="pain-desc">Customers search Google and can't find you. They go to your competitor instead.
                 </div>
             </div>
             <div class="pain-card reveal reveal-d2">
-                <div class="pain-emoji">📵</div>
+                <div class="pain-emoji">
+                    <i data-lucide="message-circle"></i>
+                </div>
                 <div class="pain-title">Missed Enquiries</div>
                 <div class="pain-desc">You're busy with work. By the time you reply on WhatsApp, the customer is gone.
                 </div>
             </div>
             <div class="pain-card reveal reveal-d3">
-                <div class="pain-emoji">😤</div>
+                <div class="pain-emoji">
+                    <i data-lucide="brain"></i>
+                </div>
                 <div class="pain-title">Tech Overwhelm</div>
                 <div class="pain-desc">Too many apps. Too many passwords. Too much confusion. You didn't sign up for
                     this.</div>
             </div>
             <div class="pain-card reveal reveal-d4">
-                <div class="pain-emoji">💸</div>
+                <div class="pain-emoji">
+                    <i data-lucide="zap"></i>
+                </div>
                 <div class="pain-title">Wasted Ad Budget</div>
                 <div class="pain-desc">Running Instagram ads without a proper setup is like filling a leaky bucket.
                 </div>
@@ -1679,49 +2043,63 @@
 
         <div class="features-grid">
             <div class="feature-card reveal reveal-d1">
-                <div class="feature-icon-wrap">🌐</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="monitor"></i>
+                </div>
                 <div class="feature-title">Professional Website</div>
                 <div class="feature-desc">A clean, fast website built for your business. Ranks on Google. Works
                     perfectly on mobile. Looks like you invested lakhs.</div>
                 <div class="feature-badge">SEO Ready</div>
             </div>
             <div class="feature-card reveal reveal-d2">
-                <div class="feature-icon-wrap">📍</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="map-pin"></i>
+                </div>
                 <div class="feature-title">Google Business + Maps</div>
                 <div class="feature-desc">Show up when customers search "near me." Collect reviews. Build trust.
                     Dominate local search in Hyderabad.</div>
                 <div class="feature-badge">Local SEO</div>
             </div>
             <div class="feature-card reveal reveal-d3">
-                <div class="feature-icon-wrap">📲</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="zap"></i>
+                </div>
                 <div class="feature-title">Social Media Automation</div>
                 <div class="feature-desc">AI creates and schedules your posts. Stay consistent on Instagram and Facebook
                     without spending hours every day.</div>
                 <div class="feature-badge">AI Powered</div>
             </div>
             <div class="feature-card reveal reveal-d4">
-                <div class="feature-icon-wrap">💬</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="message-square"></i>
+                </div>
                 <div class="feature-title">WhatsApp Business Setup</div>
                 <div class="feature-desc">Auto-reply bots, product catalogs, broadcast messages. Your WhatsApp becomes a
                     24/7 salesperson.</div>
                 <div class="feature-badge">Automation</div>
             </div>
             <div class="feature-card reveal reveal-d1">
-                <div class="feature-icon-wrap">🤝</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="users"></i>
+                </div>
                 <div class="feature-title">Monthly Meetup</div>
                 <div class="feature-desc">Join other local business owners every month. Share ideas, solve problems,
                     grow together. You're not alone.</div>
                 <div class="feature-badge">Community</div>
             </div>
             <div class="feature-card reveal reveal-d2">
-                <div class="feature-icon-wrap">🛠️</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="wrench"></i>
+                </div>
                 <div class="feature-title">Ongoing Tech Support</div>
                 <div class="feature-desc">Something broke? Need a change? WhatsApp us. We fix it fast. No support
                     tickets, no waiting in queues.</div>
                 <div class="feature-badge">Same Day</div>
             </div>
             <div class="feature-card reveal reveal-d3">
-                <div class="feature-icon-wrap">🧠</div>
+                <div class="feature-icon-wrap">
+                    <i data-lucide="brain"></i>
+                </div>
                 <div class="feature-title">Training + AI Learning</div>
                 <div class="feature-desc">Simple, practical training sessions. Learn how AI can save you 2–3 hours a
                     day. No prior knowledge needed.</div>
@@ -1778,7 +2156,9 @@
 
                 <div class="benefit-list">
                     <div class="benefit-item reveal reveal-d1">
-                        <div class="benefit-icon">📈</div>
+                        <div class="benefit-icon">
+                            <i data-lucide="rocket"></i>
+                        </div>
                         <div class="benefit-text">
                             <h4>More Customers, Less Effort</h4>
                             <p>Your digital setup works 24/7, even while you sleep. Wake up to new enquiries every
@@ -1786,7 +2166,9 @@
                         </div>
                     </div>
                     <div class="benefit-item reveal reveal-d2">
-                        <div class="benefit-icon">⏱️</div>
+                        <div class="benefit-icon">
+                            <i data-lucide="zap"></i>
+                        </div>
                         <div class="benefit-text">
                             <h4>Save 2–3 Hours Every Day</h4>
                             <p>Automation handles the repetitive stuff — replies, posts, follow-ups. You focus on your
@@ -1794,7 +2176,9 @@
                         </div>
                     </div>
                     <div class="benefit-item reveal reveal-d3">
-                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-icon">
+                            <i data-lucide="star"></i>
+                        </div>
                         <div class="benefit-text">
                             <h4>Better ROI on Every Rupee</h4>
                             <p>Stop wasting money on ads that don't convert. A proper digital foundation makes
@@ -1802,7 +2186,9 @@
                         </div>
                     </div>
                     <div class="benefit-item reveal reveal-d4">
-                        <div class="benefit-icon">🏆</div>
+                        <div class="benefit-icon">
+                            <i data-lucide="star"></i>
+                        </div>
                         <div class="benefit-text">
                             <h4>Beat Your Competition</h4>
                             <p>Most shops near you still don't have a website. You'll stand out online and become the
@@ -1828,7 +2214,7 @@
                             <div class="stat-label">Saved Per Week</div>
                         </div>
                         <div class="stat-box">
-                            <div class="stat-num">4.7★</div>
+                            <div class="stat-num">4.7 <i data-lucide="star"></i></div>
                             <div class="stat-label">Avg Google Rating</div>
                         </div>
                         <div class="stat-box">
@@ -1841,13 +2227,16 @@
                             smartphone:</p>
                         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
                             <span
-                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">✅
+                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">
+                                <i data-lucide="check-circle"></i>
                                 Android</span>
                             <span
-                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">✅
+                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">
+                                <i data-lucide="check-circle"></i>
                                 iPhone</span>
                             <span
-                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">✅
+                                style="background:rgba(255,255,255,0.15);border-radius:50px;padding:0.3rem 0.8rem;font-size:0.78rem;">
+                                <i data-lucide="check-circle"></i>
                                 No Laptop</span>
                         </div>
                     </div>
@@ -1867,7 +2256,13 @@
 
         <div class="reviews-grid">
             <div class="review-card reveal reveal-d1">
-                <div class="stars">★★★★★</div>
+                <div class="stars">
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                </div>
                 <p class="review-text">"I had no website, no Google listing — nothing. GoGrowth set everything up in a
                     week. Now I get 4–5 new customer calls every day just from Google."</p>
                 <div class="review-author">
@@ -1879,7 +2274,13 @@
                 </div>
             </div>
             <div class="review-card reveal reveal-d2">
-                <div class="stars">★★★★★</div>
+                <div class="stars">
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                    <i data-lucide="star"></i>
+                </div>
                 <p class="review-text">"The WhatsApp automation is a game changer. Customers get instant replies even at
                     midnight. I wake up to confirmed bookings. It's like having a 24/7 staff member."</p>
                 <div class="review-author">
@@ -1891,7 +2292,18 @@
                 </div>
             </div>
             <div class="review-card reveal reveal-d3">
-                <div class="stars">★★★★★</div>
+                <div class="stars">
+                    <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Star/3D/star_3d.png"
+                        class="icon-3d" style="height:16px;margin-right:1px;">
+                    <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Star/3D/star_3d.png"
+                        class="icon-3d" style="height:16px;margin-right:1px;">
+                    <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Star/3D/star_3d.png"
+                        class="icon-3d" style="height:16px;margin-right:1px;">
+                    <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Star/3D/star_3d.png"
+                        class="icon-3d" style="height:16px;margin-right:1px;">
+                    <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Star/3D/star_3d.png"
+                        class="icon-3d" style="height:16px;margin-right:1px;">
+                </div>
                 <p class="review-text">"I'm not a tech person at all. But everything they gave me works on my phone. The
                     training was simple and in Telugu. I feel confident managing my business online now."</p>
                 <div class="review-author">
@@ -1922,25 +2334,33 @@
 
         <div class="promise-cards">
             <div class="promise-card reveal reveal-d1">
-                <div class="promise-icon">🤝</div>
+                <div class="promise-icon">
+                    <i data-lucide="users"></i>
+                </div>
                 <div class="promise-title">Always Available</div>
                 <div class="promise-desc">WhatsApp us anytime. We respond same day. No support tickets, no phone menus.
                 </div>
             </div>
             <div class="promise-card reveal reveal-d2">
-                <div class="promise-icon">🔄</div>
+                <div class="promise-icon">
+                    <i data-lucide="zap"></i>
+                </div>
                 <div class="promise-title">Monthly Updates</div>
                 <div class="promise-desc">We review your progress every month and suggest improvements. You're always
                     moving forward.</div>
             </div>
             <div class="promise-card reveal reveal-d3">
-                <div class="promise-icon">📱</div>
+                <div class="promise-icon">
+                    <i data-lucide="monitor"></i>
+                </div>
                 <div class="promise-title">Phone-First Always</div>
                 <div class="promise-desc">Every tool, every update, every report — accessible from your smartphone. No
                     laptop ever needed.</div>
             </div>
             <div class="promise-card reveal reveal-d4">
-                <div class="promise-icon">🌱</div>
+                <div class="promise-icon">
+                    <i data-lucide="rocket"></i>
+                </div>
                 <div class="promise-title">Grows With You</div>
                 <div class="promise-desc">As your business grows, your digital setup grows with it. New tools, new
                     strategies, same partner.</div>
@@ -1948,7 +2368,8 @@
         </div>
 
         <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20to%20know%20more" class="btn-primary"
-            target="_blank" style="animation:ctaPulse 3s infinite;">Talk to a Partner →</a>
+            target="_blank" style="animation:ctaPulse 3s infinite;">Talk to a Partner <i
+                data-lucide="arrow-right"></i></a>
     </section>
 
     <!-- ─── CTA SECTION ─── -->
@@ -1958,9 +2379,12 @@
             <p>Book a free 30-minute consultation. No sales pressure, no commitment. Just honest advice on how to grow
                 your business.</p>
             <a href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%27d%20like%20a%20free%20demo"
-                class="btn-white ripple-container" target="_blank">🚀 Book Free Demo</a>
-            <a href="https://wa.me/919000000000" class="btn-green ripple-container" target="_blank">💬 WhatsApp Us
-                Now</a>
+                class="btn-white ripple-container" target="_blank">
+                <i data-lucide="rocket"></i> Book Free Demo
+            </a>
+            <a href="https://wa.me/919000000000" class="btn-green ripple-container" target="_blank">
+                <i data-lucide="message-circle"></i> WhatsApp Us Now
+            </a>
         </div>
     </section>
 
@@ -1974,28 +2398,36 @@
                 <h3>We're based in Hyderabad.<br>Serving businesses across Telangana.</h3>
 
                 <div class="contact-detail">
-                    <div class="contact-icon">📍</div>
+                    <div class="contact-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
                     <div class="contact-text">
                         <span>Address</span>
                         <p>Hyderabad, Telangana — 500001</p>
                     </div>
                 </div>
                 <div class="contact-detail">
-                    <div class="contact-icon">📱</div>
+                    <div class="contact-icon">
+                        <i data-lucide="message-circle"></i>
+                    </div>
                     <div class="contact-text">
                         <span>WhatsApp / Call</span>
                         <p>+91 90000 00000</p>
                     </div>
                 </div>
                 <div class="contact-detail">
-                    <div class="contact-icon">📧</div>
+                    <div class="contact-icon">
+                        <i data-lucide="message-square"></i>
+                    </div>
                     <div class="contact-text">
                         <span>Email</span>
                         <p>hello@gogrowth.in</p>
                     </div>
                 </div>
                 <div class="contact-detail">
-                    <div class="contact-icon">⏰</div>
+                    <div class="contact-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
                     <div class="contact-text">
                         <span>Working Hours</span>
                         <p>Mon – Sat, 9 AM – 7 PM</p>
@@ -2005,7 +2437,7 @@
                 <!-- Map placeholder -->
                 <div class="map-embed">
                     <div class="map-placeholder">
-                        <div style="font-size:2rem;">📍</div>
+                        <div style="font-size:2rem;"><i data-lucide="map-pin"></i></div>
                         <p style="font-weight:600;">GoGrowth — Hyderabad</p>
                         <p style="font-size:0.8rem;margin-top:0.3rem;color:var(--text-mid);">Embed your Google Maps
                             iframe here</p>
@@ -2041,9 +2473,104 @@
                 </div>
                 <button class="btn-primary ripple-container" style="width:100%;justify-content:center;"
                     onclick="handleFormSubmit(this)">
-                    Send Message 🚀
+                    Send Message <i data-lucide="rocket"></i>
                 </button>
             </div>
+        </div>
+    </section>
+
+    <!-- ─── BLOG SECTION ─── -->
+    <section id="blog">
+        <div class="blog-header">
+            <div class="section-tag reveal">Insights</div>
+            <h1 class="blog-h1 reveal reveal-d1">Our Blog</h1>
+            <p class="blog-sub reveal reveal-d2">Tips, tools, and insights to grow your business in Hyderabad</p>
+        </div>
+
+        <div class="blog-grid">
+            <!-- Post 1 -->
+            <article class="blog-card reveal">
+                <div class="blog-cover">
+                    <i data-lucide="map-pin"></i>
+                </div>
+                <div class="blog-body">
+                    <span class="category-badge">Local SEO</span>
+                    <h3 class="blog-title">How to Get Your Business on Google Map in 2024</h3>
+                    <p class="blog-excerpt">Master the art of local presence and ensure your Hyderabad shop is the first thing customers see.</p>
+                    <div class="blog-meta">5 min read • April 18, 2024</div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="blog-card reveal reveal-d1">
+                <div class="blog-cover">
+                    <i data-lucide="message-circle"></i>
+                </div>
+                <div class="blog-body">
+                    <span class="category-badge">WhatsApp</span>
+                    <h3 class="blog-title">WhatsApp Automation: How to Reply to 100 Customers Without Typing</h3>
+                    <p class="blog-excerpt">Stop losing leads to slow replies. Automate your customer service in minutes.</p>
+                    <div class="blog-meta">7 min read • April 15, 2024</div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="blog-card reveal reveal-d2">
+                <div class="blog-cover">
+                    <i data-lucide="bot"></i>
+                </div>
+                <div class="blog-body">
+                    <span class="category-badge">AI Tools</span>
+                    <h3 class="blog-title">5 AI Tools Every Hyderabad Business Owner Should Use</h3>
+                    <p class="blog-excerpt">Boost your productivity with artificial intelligence tools that handle the heavy lifting.</p>
+                    <div class="blog-meta">6 min read • April 12, 2024</div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <!-- Post 4 -->
+            <article class="blog-card reveal">
+                <div class="blog-cover">
+                    <i data-lucide="monitor"></i>
+                </div>
+                <div class="blog-body">
+                    <span class="category-badge">Growth</span>
+                    <h3 class="blog-title">Why Your Business Needs a Website Even If You're on Instagram</h3>
+                    <p class="blog-excerpt">Don't build your house on rented land. Own your audience with a professional direct channel.</p>
+                    <div class="blog-meta">5 min read • April 10, 2024</div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <!-- Post 5 -->
+            <article class="blog-card reveal reveal-d1">
+                <div class="blog-cover">
+                    <i data-lucide="star"></i>
+                </div>
+                <div class="blog-body">
+                    <span class="category-badge">Local Business</span>
+                    <h3 class="blog-title">How to Get 5-Star Reviews on Google Automatically</h3>
+                    <p class="blog-excerpt">Turn happy customers into your best marketing team with automated review collection.</p>
+                    <div class="blog-meta">4 min read • April 8, 2024</div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <!-- Post 6 -->
+            <article class="blog-card reveal reveal-d2">
+                <div class="blog-cover">
+                    <i data-lucide="zap"></i>
+                </div>
+                <div class="blog-body">
+                    <span class="category-badge">Social Media</span>
+                    <h3 class="blog-title">Social Media Posting Without Spending Hours Every Day</h3>
+                    <p class="blog-excerpt">Learn how to schedule a month's worth of content in just one afternoon.</p>
+                    <div class="blog-meta">5 min read • April 5, 2024</div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -2129,10 +2656,18 @@
                 <p class="footer-desc">Your Tech & AI Partner for business growth in Hyderabad. We make digital simple,
                     powerful, and accessible for every business owner.</p>
                 <div class="footer-social">
-                    <a class="social-btn" href="#" aria-label="Instagram">📸</a>
-                    <a class="social-btn" href="#" aria-label="Facebook">📘</a>
-                    <a class="social-btn" href="https://wa.me/919000000000" target="_blank" aria-label="WhatsApp">💬</a>
-                    <a class="social-btn" href="#" aria-label="YouTube">▶️</a>
+                    <a class="social-btn" href="#" aria-label="Instagram">
+                        <i data-lucide="zap"></i>
+                    </a>
+                    <a class="social-btn" href="#" aria-label="Facebook">
+                        <i data-lucide="users"></i>
+                    </a>
+                    <a class="social-btn" href="https://wa.me/919000000000" target="_blank" aria-label="WhatsApp">
+                        <i data-lucide="message-circle"></i>
+                    </a>
+                    <a class="social-btn" href="#" aria-label="YouTube">
+                        <i data-lucide="monitor"></i>
+                    </a>
                 </div>
             </div>
             <div class="footer-col">
@@ -2177,7 +2712,7 @@
     <a class="wa-float" href="https://wa.me/919000000000?text=Hi%20GoGrowth%2C%20I%20want%20to%20grow%20my%20business"
         target="_blank" aria-label="Chat on WhatsApp">
         <span class="wa-tooltip">Chat with us!</span>
-        💬
+        <i data-lucide="message-circle"></i>
     </a>
 
     <!-- ─── SCRIPTS ─── -->
@@ -2237,6 +2772,35 @@
                 btn.style.background = '';
             }, 3000);
         }
+
+        // Metric Cards Scroll Animation
+        const metricObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const cards = entry.target.querySelectorAll('.metric-card');
+                    cards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('visible');
+                        }, index * 150);
+                    });
+                    metricObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const metricContainer = document.getElementById('metricContainer');
+        if (metricContainer) metricObserver.observe(metricContainer);
+
+        // Parallax Effect for Metric Cards
+        window.addEventListener('scroll', () => {
+            if (!metricContainer) return;
+            const scrollPos = window.pageYOffset;
+            const cards = metricContainer.querySelectorAll('.metric-card');
+            cards.forEach((card, index) => {
+                const speed = 0.1 + (index * 0.05);
+                card.style.setProperty('--parallax-offset', `${scrollPos * speed * -1}px`);
+            });
+        });
     </script>
 
     <!-- Schema.org Structured Data -->
@@ -2299,6 +2863,9 @@
 }
 </script>
 
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 
 </html>
