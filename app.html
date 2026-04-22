@@ -933,6 +933,82 @@
             margin-top: 0.8rem;
         }
 
+        /* ─── STICKY FEATURES LAYOUT ─── */
+        .features-sticky-container {
+            display: flex;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 5% 100px;
+            position: relative;
+        }
+
+        .features-left {
+            flex: 0 0 38%;
+            position: sticky;
+            top: 30vh;
+            height: fit-content;
+            align-self: flex-start;
+            z-index: 10;
+        }
+
+        .features-right {
+            flex: 0 0 58%;
+            display: flex;
+            flex-direction: column;
+            gap: 5rem;
+            padding-top: 50px;
+            padding-bottom: 30vh;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.8rem;
+            border: 1px solid #f2f2f2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: all 0.6s cubic-bezier(.22, 1, .36, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0.6;
+            transform: scale(0.96);
+        }
+
+        .feature-card.active {
+            opacity: 1;
+            transform: scale(1.02);
+            box-shadow: 0 30px 70px rgba(255, 0, 60, 0.12);
+            border-color: rgba(255, 0, 60, 0.2);
+        }
+
+        .feature-card.active .feature-icon-wrap {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 991px) {
+            .features-sticky-container {
+                flex-direction: column;
+                gap: 3rem;
+                padding-top: 40px;
+            }
+            .features-left {
+                position: static;
+                text-align: center;
+                flex: 1;
+            }
+            .features-right {
+                flex: 1;
+                gap: 2rem;
+                padding-top: 0;
+                padding-bottom: 50px;
+            }
+            .feature-card {
+                opacity: 1;
+                transform: none;
+                padding: 2rem;
+            }
+        }
+
         /* ─── HOW IT WORKS ─── */
         #how {
             background: white;
@@ -2090,76 +2166,94 @@
 
     <!-- ─── FEATURES ─── -->
     <section id="features">
-        <div class="center">
-            <div class="section-tag reveal">Everything You Need</div>
-            <h2 class="section-h2 reveal reveal-d1">7 Powerful Tools.<br>One Affordable Plan.</h2>
-            <p class="section-sub center reveal reveal-d2">All set up for you. All running on your phone. All designed
-                to bring more customers to your door.</p>
-        </div>
+        <div class="features-sticky-container">
+            <!-- Left Side: Sticky Text -->
+            <div class="features-left">
+                <div class="section-tag reveal" style="text-align: left; margin: 0;">Everything You Need</div>
+                <h2 class="section-h2 reveal reveal-d1" style="text-align: left; margin: 1rem 0;">7 Powerful Tools.<br>One Affordable Plan.</h2>
+                <p class="section-sub reveal reveal-d2" style="text-align: left; margin: 0; max-width: 420px;">
+                    All set up for you. All running on your phone. All designed to bring more customers to your door.
+                </p>
+            </div>
 
-        <div class="features-grid">
-            <div class="feature-card reveal reveal-d1">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="monitor"></i>
+            <!-- Right Side: Scrollable Cards -->
+            <div class="features-right" id="featuresStack">
+                <!-- Card 1 -->
+                <div class="feature-card reveal reveal-d1">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="monitor"></i>
+                    </div>
+                    <div class="feature-title">Professional Website</div>
+                    <div class="feature-desc">A clean, fast website built for your business. Ranks on Google. Works
+                        perfectly on mobile. Looks like you invested lakhs.</div>
+                    <div class="feature-badge">SEO Ready</div>
                 </div>
-                <div class="feature-title">Professional Website</div>
-                <div class="feature-desc">A clean, fast website built for your business. Ranks on Google. Works
-                    perfectly on mobile. Looks like you invested lakhs.</div>
-                <div class="feature-badge">SEO Ready</div>
-            </div>
-            <div class="feature-card reveal reveal-d2">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="map-pin"></i>
+
+                <!-- Card 2 -->
+                <div class="feature-card reveal reveal-d2">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <div class="feature-title">Google Business + Maps</div>
+                    <div class="feature-desc">Show up when customers search "near me." Collect reviews. Build trust.
+                        Dominate local search in Hyderabad.</div>
+                    <div class="feature-badge">Local SEO</div>
                 </div>
-                <div class="feature-title">Google Business + Maps</div>
-                <div class="feature-desc">Show up when customers search "near me." Collect reviews. Build trust.
-                    Dominate local search in Hyderabad.</div>
-                <div class="feature-badge">Local SEO</div>
-            </div>
-            <div class="feature-card reveal reveal-d3">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="zap"></i>
+
+                <!-- Card 3 -->
+                <div class="feature-card reveal reveal-d3">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <div class="feature-title">Social Media Automation</div>
+                    <div class="feature-desc">AI creates and schedules your posts. Stay consistent on Instagram and Facebook
+                        without spending hours every day.</div>
+                    <div class="feature-badge">AI Powered</div>
                 </div>
-                <div class="feature-title">Social Media Automation</div>
-                <div class="feature-desc">AI creates and schedules your posts. Stay consistent on Instagram and Facebook
-                    without spending hours every day.</div>
-                <div class="feature-badge">AI Powered</div>
-            </div>
-            <div class="feature-card reveal reveal-d4">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="message-square"></i>
+
+                <!-- Card 4 -->
+                <div class="feature-card reveal reveal-d4">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="message-square"></i>
+                    </div>
+                    <div class="feature-title">WhatsApp Business Setup</div>
+                    <div class="feature-desc">Auto-reply bots, product catalogs, broadcast messages. Your WhatsApp becomes a
+                        24/7 salesperson.</div>
+                    <div class="feature-badge">Automation</div>
                 </div>
-                <div class="feature-title">WhatsApp Business Setup</div>
-                <div class="feature-desc">Auto-reply bots, product catalogs, broadcast messages. Your WhatsApp becomes a
-                    24/7 salesperson.</div>
-                <div class="feature-badge">Automation</div>
-            </div>
-            <div class="feature-card reveal reveal-d1">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="users"></i>
+
+                <!-- Card 5 -->
+                <div class="feature-card reveal reveal-d1">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="feature-title">Monthly Meetup</div>
+                    <div class="feature-desc">Join other local business owners every month. Share ideas, solve problems,
+                        grow together. You're not alone.</div>
+                    <div class="feature-badge">Community</div>
                 </div>
-                <div class="feature-title">Monthly Meetup</div>
-                <div class="feature-desc">Join other local business owners every month. Share ideas, solve problems,
-                    grow together. You're not alone.</div>
-                <div class="feature-badge">Community</div>
-            </div>
-            <div class="feature-card reveal reveal-d2">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="wrench"></i>
+
+                <!-- Card 6 -->
+                <div class="feature-card reveal reveal-d2">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="wrench"></i>
+                    </div>
+                    <div class="feature-title">Ongoing Tech Support</div>
+                    <div class="feature-desc">Something broke? Need a change? WhatsApp us. We fix it fast. No support
+                        tickets, no waiting in queues.</div>
+                    <div class="feature-badge">Same Day</div>
                 </div>
-                <div class="feature-title">Ongoing Tech Support</div>
-                <div class="feature-desc">Something broke? Need a change? WhatsApp us. We fix it fast. No support
-                    tickets, no waiting in queues.</div>
-                <div class="feature-badge">Same Day</div>
-            </div>
-            <div class="feature-card reveal reveal-d3">
-                <div class="feature-icon-wrap">
-                    <i data-lucide="brain"></i>
+
+                <!-- Card 7 -->
+                <div class="feature-card reveal reveal-d3">
+                    <div class="feature-icon-wrap">
+                        <i data-lucide="brain"></i>
+                    </div>
+                    <div class="feature-title">Training + AI Learning</div>
+                    <div class="feature-desc">Simple, practical training sessions. Learn how AI can save you 2–3 hours a
+                        day. No prior knowledge needed.</div>
+                    <div class="feature-badge">Step by Step</div>
                 </div>
-                <div class="feature-title">Training + AI Learning</div>
-                <div class="feature-desc">Simple, practical training sessions. Learn how AI can save you 2–3 hours a
-                    day. No prior knowledge needed.</div>
-                <div class="feature-badge">Step by Step</div>
             </div>
         </div>
     </section>
@@ -2856,6 +2950,24 @@
 
         const metricContainer = document.getElementById('metricContainer');
         if (metricContainer) metricObserver.observe(metricContainer);
+
+        // Feature Cards Intersection Observer (for sticky scroll focus)
+        const featureObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, { 
+            threshold: 0.6,
+            rootMargin: "-10% 0px -20% 0px"
+        });
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            featureObserver.observe(card);
+        });
 
         // Parallax Effect for Metric Cards
         window.addEventListener('scroll', () => {
