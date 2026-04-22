@@ -985,6 +985,29 @@
             transform: scale(1.1);
         }
 
+        /* Progress Indicator */
+        .features-left {
+            padding-left: 30px; /* Space for the line */
+        }
+
+        .features-progress-wrap {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .features-progress-bar {
+            width: 100%;
+            height: 0%;
+            background: var(--red);
+            transition: height 0.1s ease-out;
+        }
+
         @media (max-width: 991px) {
             .features-sticky-container {
                 flex-direction: column;
@@ -2169,6 +2192,11 @@
         <div class="features-sticky-container">
             <!-- Left Side: Sticky Text -->
             <div class="features-left">
+                <!-- Progress Line -->
+                <div class="features-progress-wrap">
+                    <div class="features-progress-bar" id="featuresProgress"></div>
+                </div>
+                
                 <div class="section-tag reveal" style="text-align: left; margin: 0;">Everything You Need</div>
                 <h2 class="section-h2 reveal reveal-d1" style="text-align: left; margin: 1rem 0;">7 Powerful Tools.<br>One Affordable Plan.</h2>
                 <p class="section-sub reveal reveal-d2" style="text-align: left; margin: 0; max-width: 420px;">
@@ -2967,6 +2995,27 @@
 
         document.querySelectorAll('.feature-card').forEach(card => {
             featureObserver.observe(card);
+        });
+
+        // Features Progress Line Logic
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.features-sticky-container');
+            const progressLine = document.getElementById('featuresProgress');
+            if (!container || !progressLine) return;
+
+            const rect = container.getBoundingClientRect();
+            const sectionHeight = rect.height;
+            const viewportHeight = window.innerHeight;
+            
+            // Calculate how far the top of the container is from the trigger point (30vh)
+            const startPoint = viewportHeight * 0.3;
+            const distance = startPoint - rect.top;
+            const totalScrollable = sectionHeight - (viewportHeight * 0.7); // Adjust based on padding/sticky top
+
+            let progress = (distance / totalScrollable) * 100;
+            progress = Math.max(0, Math.min(100, progress));
+            
+            progressLine.style.height = `${progress}%`;
         });
 
         // Parallax Effect for Metric Cards
