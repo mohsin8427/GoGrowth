@@ -101,6 +101,18 @@
             transition-delay: 0.6s;
         }
 
+        /* Specialized Reveals */
+        .pain-card.reveal {
+            opacity: 0;
+            transform: translateX(50px) translateY(20px) rotate(2deg);
+            transition: all 1s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .pain-card.reveal.visible {
+            opacity: 1;
+            transform: translateX(0) translateY(0) rotate(0deg);
+        }
+
         /* ─── NAV ─── */
         nav {
             position: fixed;
@@ -735,34 +747,61 @@
         }
 
         .pain-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            transition: border-color 0.3s, transform 0.3s;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.2rem;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
         }
 
         .pain-card:hover {
-            border-color: var(--red);
-            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 0, 60, 0.4);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .pain-image-wrap {
+            width: 100%;
+            height: 160px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .pain-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pain-card:hover .pain-image-wrap img {
+            transform: scale(1.12);
         }
 
         .pain-emoji {
-            font-size: 1.8rem;
-            margin-bottom: 0.8rem;
+            display: none; /* Replaced by images */
         }
 
         .pain-title {
             font-family: 'Clash Display', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 1.25rem;
+            font-weight: 700;
             color: white;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.2rem;
         }
 
         .pain-desc {
-            font-size: 0.88rem;
-            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
             line-height: 1.6;
         }
 
@@ -1994,32 +2033,32 @@
 
         <div class="pain-grid">
             <div class="pain-card reveal reveal-d1">
-                <div class="pain-emoji">
-                    <i data-lucide="monitor"></i>
+                <div class="pain-image-wrap">
+                    <img src="no_website_3d_pain_point_1776854853818.png" alt="No Website">
                 </div>
                 <div class="pain-title">No Website</div>
                 <div class="pain-desc">Customers search Google and can't find you. They go to your competitor instead.
                 </div>
             </div>
             <div class="pain-card reveal reveal-d2">
-                <div class="pain-emoji">
-                    <i data-lucide="message-circle"></i>
+                <div class="pain-image-wrap">
+                    <img src="missed_enquiries_3d_pain_point_1776854878390.png" alt="Missed Enquiries">
                 </div>
                 <div class="pain-title">Missed Enquiries</div>
                 <div class="pain-desc">You're busy with work. By the time you reply on WhatsApp, the customer is gone.
                 </div>
             </div>
             <div class="pain-card reveal reveal-d3">
-                <div class="pain-emoji">
-                    <i data-lucide="brain"></i>
+                <div class="pain-image-wrap">
+                    <img src="tech_overwhelm_3d_pain_point_1776854895173.png" alt="Tech Overwhelm">
                 </div>
                 <div class="pain-title">Tech Overwhelm</div>
                 <div class="pain-desc">Too many apps. Too many passwords. Too much confusion. You didn't sign up for
                     this.</div>
             </div>
             <div class="pain-card reveal reveal-d4">
-                <div class="pain-emoji">
-                    <i data-lucide="zap"></i>
+                <div class="pain-image-wrap">
+                    <img src="wasted_ads_3d_pain_point_1776854913855.png" alt="Wasted Ad Budget">
                 </div>
                 <div class="pain-title">Wasted Ad Budget</div>
                 <div class="pain-desc">Running Instagram ads without a proper setup is like filling a leaky bucket.
