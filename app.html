@@ -881,6 +881,152 @@
             border-color: rgba(255, 0, 60, 0.15);
         }
 
+        /* ─── CINEMATIC STEPS SECTION ─── */
+        .steps-scroll-section {
+            height: 250vh; /* Total scroll height */
+            position: relative;
+            background: #fff;
+        }
+
+        .steps-sticky-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .steps-layout {
+            display: flex;
+            width: 90%;
+            max-width: 1300px;
+            height: 80vh;
+            align-items: center;
+            position: relative;
+        }
+
+        .steps-left {
+            flex: 0 0 45%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .steps-right {
+            flex: 0 0 55%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Phase 0 Initial State (Centered) */
+        .steps-scroll-section.phase-init .steps-left {
+            flex: 0 0 100%;
+            text-align: center;
+        }
+
+        .steps-scroll-section.phase-init .steps-right {
+            display: none;
+        }
+
+        /* Step Info Styling */
+        .step-info-box {
+            margin-top: 3rem;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+
+        .step-num {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .step-title {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .step-desc {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        /* Progress Dots */
+        .steps-progress-dots {
+            display: flex;
+            gap: 12px;
+            margin-top: 2.5rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 4px;
+            background: var(--red);
+        }
+
+        /* Step Visuals (Images) */
+        .step-visual {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.7s cubic-bezier(.22, 1, .36, 1);
+            pointer-events: none;
+        }
+
+        .step-visual.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .step-visual.exit {
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+
+        .step-visual img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.1));
+        }
+
+        @media (max-width: 991px) {
+            .steps-scroll-section { height: auto; }
+            .steps-sticky-container { position: relative; height: auto; padding: 60px 0; }
+            .steps-layout { flex-direction: column; height: auto; text-align: center; }
+            .steps-left, .steps-right { flex: 1; }
+            .step-visual { position: relative; transform: none; opacity: 1; margin-top: 2rem; }
+            .step-desc { margin: 0 auto; }
+            .steps-progress-dots { justify-content: center; }
+        }
+
         .feature-card:hover::before {
             transform: scaleX(1);
         }
@@ -2286,39 +2432,43 @@
         </div>
     </section>
 
-    <!-- ─── HOW IT WORKS ─── -->
-    <section id="how">
-        <div class="center">
-            <div class="section-tag reveal">Simple Process</div>
-            <h2 class="section-h2 reveal reveal-d1">From Zero to Growing<br>in 4 Simple Steps</h2>
-            <p class="section-sub center reveal reveal-d2">No jargon. No complicated setup. We handle the hard parts.
-            </p>
-        </div>
-
-        <div class="steps-flow">
-            <div class="step reveal reveal-d1">
-                <div class="step-number">1</div>
-                <div class="step-title">Free Consultation</div>
-                <div class="step-desc">Tell us about your business. We listen, understand your goals, and suggest the
-                    best plan.</div>
-            </div>
-            <div class="step reveal reveal-d2">
-                <div class="step-number">2</div>
-                <div class="step-title">We Set Everything Up</div>
-                <div class="step-desc">Website, WhatsApp bot, Google listing, social media — all done for you within 7
-                    days.</div>
-            </div>
-            <div class="step reveal reveal-d3">
-                <div class="step-number">3</div>
-                <div class="step-title">You Go Live</div>
-                <div class="step-desc">Your digital presence is live. Customers start finding you online. Enquiries
-                    start coming in.</div>
-            </div>
-            <div class="step reveal reveal-d4">
-                <div class="step-number">4</div>
-                <div class="step-title">We Keep Growing Together</div>
-                <div class="step-desc">Monthly check-ins, fresh content, new tools, ongoing support. We grow with you,
-                    always.</div>
+    <!-- ─── HOW IT WORKS (CINEMATIC) ─── -->
+    <section id="how" class="steps-scroll-section">
+        <div class="steps-sticky-container">
+            <div class="steps-layout">
+                <div class="steps-left">
+                    <div class="section-tag" style="text-align: left; margin: 0;">SIMPLE PROCESS</div>
+                    <h2 class="section-h2" id="stepsHeadline" style="text-align: left; margin: 1rem 0; font-size: 3rem; transition: all 0.6s cubic-bezier(.22, 1, .36, 1);">From Zero to Growing<br>in 4 Simple Steps</h2>
+                    <p class="section-sub" id="stepsSubtext" style="text-align: left; margin: 0; transition: all 0.6s cubic-bezier(.22, 1, .36, 1);">No jargon. No complicated setup. We handle the hard parts.</p>
+                    
+                    <div class="step-info-box" id="stepInfo">
+                        <div class="step-num" id="activeStepNum">01</div>
+                        <div class="step-title" id="activeStepTitle">Free Consultation</div>
+                        <div class="step-desc" id="activeStepDesc">Tell us about your business. We listen, understand your goals, and suggest the best plan.</div>
+                    </div>
+                    
+                    <div class="steps-progress-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                
+                <div class="steps-right" id="stepsVisuals">
+                    <div class="step-visual active" data-step="1">
+                        <img src="consultation_3d_step1_1776859993163.png" alt="Free Consultation">
+                    </div>
+                    <div class="step-visual" data-step="2">
+                        <img src="setup_3d_step2_1776860015097.png" alt="We Set Everything Up">
+                    </div>
+                    <div class="step-visual" data-step="3">
+                        <img src="golive_3d_step3_1776860032200.png" alt="You Go Live">
+                    </div>
+                    <div class="step-visual" data-step="4">
+                        <img src="growth_3d_step4_1776860049759.png" alt="We Keep Growing Together">
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -3016,6 +3166,88 @@
             progress = Math.max(0, Math.min(100, progress));
             
             progressLine.style.height = `${progress}%`;
+        });
+
+        // Cinematic Steps Scroll Logic
+        const stepsSection = document.getElementById('how');
+        const stepsHeadline = document.getElementById('stepsHeadline');
+        const stepsSubtext = document.getElementById('stepsSubtext');
+        const activeStepNum = document.getElementById('activeStepNum');
+        const activeStepTitle = document.getElementById('activeStepTitle');
+        const activeStepDesc = document.getElementById('activeStepDesc');
+        const stepVisuals = document.querySelectorAll('.step-visual');
+        const dots = document.querySelectorAll('.dot');
+
+        const stepData = [
+            { num: '01', title: 'Free Consultation', desc: 'Tell us about your business. We listen, understand your goals, and suggest the best plan.' },
+            { num: '02', title: 'We Set Everything Up', desc: 'Website, WhatsApp bot, Google listing, social media — all done for you within 7 days.' },
+            { num: '03', title: 'You Go Live', desc: 'Your digital presence is live. Customers start finding you online. Enquiries start coming in.' },
+            { num: '04', title: 'We Keep Growing Together', desc: 'Monthly check-ins, fresh content, new tools, ongoing support. We grow with you, always.' }
+        ];
+
+        let lastStepIndex = 0;
+
+        window.addEventListener('scroll', () => {
+            if (!stepsSection) return;
+            const rect = stepsSection.getBoundingClientRect();
+            const sectionHeight = stepsSection.offsetHeight;
+            const viewportHeight = window.innerHeight;
+
+            // Progress within the section (0 to 1)
+            let progress = -rect.top / (sectionHeight - viewportHeight);
+            progress = Math.max(0, Math.min(1, progress));
+
+            // Phase 0: Title Transition (0 to 0.15)
+            if (progress < 0.15) {
+                const phase0Progress = progress / 0.15;
+                // Move from center to left, shrink font
+                stepsHeadline.style.transform = `translateX(${(1 - phase0Progress) * 20}%) scale(${1 - phase0Progress * 0.15})`;
+                stepsHeadline.style.textAlign = phase0Progress > 0.5 ? 'left' : 'center';
+                stepsSubtext.style.opacity = 1 - phase0Progress * 0.5;
+                document.getElementById('stepInfo').style.opacity = phase0Progress;
+            } else {
+                stepsHeadline.style.transform = `translateX(0) scale(0.85)`;
+                stepsHeadline.style.textAlign = 'left';
+                stepsSubtext.style.opacity = 0.5;
+                document.getElementById('stepInfo').style.opacity = 1;
+            }
+
+            // Phase 1-4: Step Transitions (0.15 to 1.0)
+            const stepArea = 0.85;
+            const stepIndex = Math.floor((progress - 0.15) / (stepArea / 4));
+            const clampedStepIndex = Math.max(0, Math.min(3, stepIndex));
+
+            if (clampedStepIndex !== lastStepIndex && progress >= 0.15) {
+                // Update text with a quick fade
+                const infoBox = document.getElementById('stepInfo');
+                infoBox.style.opacity = 0;
+                infoBox.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    activeStepNum.textContent = stepData[clampedStepIndex].num;
+                    activeStepTitle.textContent = stepData[clampedStepIndex].title;
+                    activeStepDesc.textContent = stepData[clampedStepIndex].desc;
+                    infoBox.style.opacity = 1;
+                    infoBox.style.transform = 'translateY(0)';
+                }, 200);
+
+                // Update Visuals
+                stepVisuals.forEach((visual, idx) => {
+                    visual.classList.remove('active', 'exit');
+                    if (idx === clampedStepIndex) {
+                        visual.classList.add('active');
+                    } else if (idx < clampedStepIndex) {
+                        visual.classList.add('exit');
+                    }
+                });
+
+                // Update Dots
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === clampedStepIndex);
+                });
+
+                lastStepIndex = clampedStepIndex;
+            }
         });
 
         // Parallax Effect for Metric Cards
