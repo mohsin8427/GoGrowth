@@ -113,6 +113,18 @@
             transform: translateX(0) translateY(0) rotate(0deg);
         }
 
+        /* Problem Section Heading Emphasis */
+        .problem-glow {
+            background: linear-gradient(90deg, #ff003c, #ff7b9a, #c8002d, #ff003c);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGradientFlow 3s linear infinite;
+            font-weight: 800;
+            display: inline-block;
+        }
+
         /* ─── NAV ─── */
         nav {
             position: fixed;
@@ -2027,7 +2039,10 @@
     <!-- ─── PROBLEM → SOLUTION ─── -->
     <section id="problem">
         <div class="section-tag reveal">The Problem</div>
-        <h2 class="section-h2 reveal reveal-d1">Running a Business is Hard.<br>Tech Shouldn't Make It Harder.</h2>
+        <h2 class="section-h2 reveal reveal-d1">
+            Running a Business is <span class="problem-glow">Hard.</span><br>
+            Tech Shouldn't Make It <span class="problem-glow">Harder.</span>
+        </h2>
         <p class="section-sub reveal reveal-d2">Most small businesses in Hyderabad are losing customers online — not
             because of their product, but because of these painful gaps:</p>
 
