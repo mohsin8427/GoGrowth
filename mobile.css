@@ -1,0 +1,428 @@
+/* ═══════════════════════════════════════════
+   GOGROWTH — COMPLETE MOBILE RESPONSIVE FIX
+═══════════════════════════════════════════ */
+
+/* ─── NAVBAR MOBILE FIX ─── */
+@media (max-width: 768px) {
+    nav {
+        padding: 0.9rem 5% !important;
+        height: 64px;
+    }
+
+    .nav-links {
+        display: none !important; /* hidden on mobile — use hamburger */
+    }
+
+    .nav-cta-wrap {
+        display: none !important; /* hidden on mobile — use floating pill */
+    }
+
+    .nav-logo img {
+        height: 30px !important;
+    }
+}
+
+/* ─── FLOATING PILLS MOBILE FIX ─── */
+@media (max-width: 768px) {
+    .floating-pills {
+        top: 12px !important;
+        right: 16px !important;
+        gap: 8px !important;
+        /* ALWAYS show on mobile after tiny scroll */
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+    }
+
+    /* On mobile, pills are always visible (not scroll-dependent) */
+    .floating-pills.mobile-always-show {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+    }
+
+    .floating-pill-btn {
+        padding: 9px 16px !important;
+        font-size: 13px !important;
+    }
+
+    .hamburger-pill {
+        width: 40px !important;
+        height: 40px !important;
+    }
+}
+
+/* ─── OVERLAY MENU MOBILE FIX ─── */
+.nav-overlay {
+    /* Ensure it works on all screen sizes */
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+}
+
+.nav-overlay.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    display: flex !important;
+}
+
+@media (max-width: 768px) {
+    .overlay-links a {
+        font-size: 1.8rem !important;
+    }
+
+    .overlay-close {
+        top: 16px !important;
+        right: 16px !important;
+        width: 42px !important;
+        height: 42px !important;
+    }
+}
+
+/* ─── HERO SECTION MOBILE ─── */
+@media (max-width: 768px) {
+    #hero {
+        padding-top: 100px !important;
+        padding-bottom: 60px !important;
+        min-height: auto !important;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+        text-align: center !important;
+    }
+
+    .hero-h1 {
+        font-size: 2.2rem !important;
+    }
+
+    .hero-subtext {
+        font-size: 1rem !important;
+        margin: 0 auto 1.5rem !important;
+    }
+
+    .hero-badge,
+    .founded-badge {
+        margin: 0 auto !important;
+        display: inline-flex !important;
+    }
+
+    /* CTA buttons stack on mobile */
+    .hero-cta-row,
+    .cta-row {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    .hero-cta-row a,
+    .cta-row a,
+    .hero-cta-row button,
+    .cta-row button {
+        width: 100% !important;
+        max-width: 320px !important;
+        justify-content: center !important;
+    }
+
+    /* Right side visual on mobile */
+    .hero-visual {
+        order: -1 !important; /* show image above text on mobile */
+    }
+
+    .founder-photo-wrap {
+        max-width: 280px !important;
+        margin: 0 auto !important;
+    }
+
+    .floating-stat.s1 {
+        top: -15px !important;
+        right: -10px !important;
+        padding: 0.7rem 1rem !important;
+    }
+
+    .floating-stat.s2 {
+        bottom: -15px !important;
+        left: -10px !important;
+        padding: 0.7rem 1rem !important;
+    }
+
+    .stat-val {
+        font-size: 1rem !important;
+    }
+
+    .stat-label {
+        font-size: 0.7rem !important;
+    }
+}
+
+/* ─── FEATURES / TOOLS SECTION MOBILE ─── */
+@media (max-width: 768px) {
+    /* Sticky scroll section — disable on mobile, show normal */
+    .sticky-section {
+        position: static !important;
+    }
+
+    .sticky-left {
+        position: static !important;
+        width: 100% !important;
+        text-align: center !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .features-grid,
+    .tools-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .feature-card,
+    .tool-card {
+        width: 100% !important;
+        padding: 1.5rem !important;
+    }
+}
+
+/* ─── 4 STEPS SECTION MOBILE ─── */
+@media (max-width: 768px) {
+    /* Disable scroll-jacking on mobile */
+    .steps-section {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .steps-sticky-container {
+        position: static !important;
+        flex-direction: column !important;
+    }
+
+    .steps-left {
+        position: static !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .steps-right {
+        width: 100% !important;
+    }
+
+    .step-card {
+        width: 100% !important;
+        margin-bottom: 1.5rem !important;
+        opacity: 1 !important;
+        transform: none !important;
+        /* All cards visible on mobile */
+        display: block !important;
+        position: static !important;
+    }
+}
+
+/* ─── RESULTS SECTION MOBILE ─── */
+@media (max-width: 768px) {
+    .results-container,
+    .results-layout {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .results-card,
+    .stats-card {
+        width: 100% !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+/* ─── CLIENTS / MAP SECTION MOBILE ─── */
+@media (max-width: 768px) {
+    .clients-layout {
+        flex-direction: column !important;
+    }
+
+    /* Hide vertical logo strips on mobile */
+    .logo-strip-left,
+    .logo-strip-right,
+    .vertical-marquee {
+        display: none !important;
+    }
+
+    /* Map takes full width */
+    #map,
+    .map-container {
+        width: 100% !important;
+        height: 350px !important;
+        border-radius: 16px !important;
+    }
+
+    /* Stats below map */
+    .trust-stats {
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        align-items: center !important;
+    }
+
+    .stat-divider {
+        display: none !important;
+    }
+}
+
+/* ─── TIMELINE MOBILE (About page) ─── */
+@media (max-width: 768px) {
+    .timeline-line,
+    .timeline-line-progress {
+        left: 20px !important;
+    }
+
+    .timeline-dot {
+        left: 20px !important;
+        transform: translateX(-50%) !important;
+    }
+
+    .timeline-item {
+        justify-content: flex-start !important;
+        padding-left: 50px !important;
+    }
+
+    .timeline-card {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 1.5rem !important;
+    }
+}
+
+/* ─── VALUES GRID MOBILE ─── */
+@media (max-width: 768px) {
+    .values-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .value-card {
+        padding: 1.8rem !important;
+    }
+
+    .mission-quote-wrap {
+        padding: 0 20px !important;
+    }
+
+    .mission-quote-text {
+        font-size: 1.2rem !important;
+    }
+
+    .q-mark {
+        font-size: 3rem !important;
+    }
+}
+
+/* ─── TEAM GRID MOBILE ─── */
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem !important;
+        max-width: 400px !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* ─── FOOTER MOBILE ─── */
+@media (max-width: 768px) {
+    footer {
+        padding: 60px 5% 30px !important;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1 !important; /* full width */
+    }
+
+    .footer-desc {
+        max-width: 100% !important;
+    }
+
+    .footer-bottom {
+        font-size: 0.78rem !important;
+        padding-top: 24px !important;
+    }
+}
+
+/* ─── CTA SECTION MOBILE ─── */
+@media (max-width: 768px) {
+    #bottom-cta {
+        padding: 80px 5% !important;
+    }
+
+    .cta-h2 {
+        font-size: 2rem !important;
+    }
+
+    .cta-p {
+        font-size: 1rem !important;
+    }
+
+    .cta-btns {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+
+    .btn-primary-white,
+    .btn-outline-white,
+    .btn-cta-primary,
+    .btn-cta-secondary {
+        width: 100% !important;
+        max-width: 300px !important;
+        text-align: center !important;
+        padding: 14px 24px !important;
+    }
+}
+
+/* ─── GENERAL SECTION PADDING MOBILE ─── */
+@media (max-width: 768px) {
+    section {
+        padding: 70px 5% !important;
+    }
+
+    .section-header,
+    .timeline-header {
+        margin-bottom: 40px !important;
+    }
+
+    .section-header h2,
+    .timeline-header h2 {
+        font-size: 1.8rem !important;
+    }
+}
+
+/* ─── SMALL PHONES (< 480px) ─── */
+@media (max-width: 480px) {
+    .hero-h1 {
+        font-size: 1.9rem !important;
+    }
+
+    .floating-pill-btn {
+        padding: 8px 14px !important;
+        font-size: 12px !important;
+    }
+
+    .hamburger-pill {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .floating-pills {
+        right: 12px !important;
+        top: 14px !important;
+        gap: 6px !important;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
