@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | GoGrowth — Hyderabad's Trusted Business Partner</title>
+    <meta name="description"
+        content="Learn the story behind GoGrowth. Founded in Hyderabad to help local businesses grow with simple, powerful digital tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --red: #C8102E;
+            --red-dark: #A00D25;
+            --red-light: #FFEBEE;
+            --white: #FFFFFF;
+            --off-white: #FFFBFC;
+            --text-dark: #1A1A1A;
+            --text-mid: #666666;
+            --gradient-red: linear-gradient(135deg, #1a0005, #C8102E);
+            --radius: 20px;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            --shadow-red: 0 10px 30px rgba(200, 16, 46, 0.2);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Clash Display', sans-serif;
+            line-height: 1.1;
+        }
+
+        /* ─── NAV REUSE ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        nav.nav-hidden {
+            transform: translateY(-100%);
+        }
+
+        nav.nav-scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 0.8rem 5%;
+        }
+
+        .nav-logo {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            mix-blend-mode: multiply;
+            height: 38px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-cta {
+            padding: 12px 28px;
+            border-radius: 999px;
+            background: var(--red);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-red);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+        }
+
+        /* ─── FLOATING PILLS ─── */
+        .floating-pills {
+            position: fixed;
+            top: 33px;
+            right: 24px;
+            z-index: 1001;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(-12px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .floating-pills.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .floating-pill-btn {
+            background: var(--red);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-red);
+        }
+
+        .hamburger-pill {
+            width: 44px;
+            height: 44px;
+            background: #111;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hamburger-pill span {
+            width: 20px;
+            height: 2px;
+            background: #fff;
+            position: relative;
+        }
+
+        .hamburger-pill span::before,
+        .hamburger-pill span::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: #fff;
+            left: 0;
+        }
+
+        .hamburger-pill span::before {
+            top: -6px;
+        }
+
+        .hamburger-pill span::after {
+            bottom: -6px;
+        }
+
+        /* ─── REVEAL ANIMATIONS ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ─── SECTION PADDING ─── */
+        section {
+            padding: 100px 5%;
+        }
+
+        /* ─── HERO SECTION ─── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #FFFBFC, #FFF0F2);
+            padding-top: 120px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-label {
+            color: var(--red);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero-h1 span {
+            color: var(--red);
+            display: block;
+        }
+
+        .hero-subtext {
+            font-size: 1.15rem;
+            color: var(--text-mid);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .founded-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--red-light);
+            color: var(--red);
+            padding: 8px 20px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+        }
+
+        .founder-photo-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            min-height: 420px;
+            background: linear-gradient(135deg, #FFF0F2, #FFCDD2);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            box-shadow: 0 40px 80px rgba(200, 16, 46, 0.12);
+            transition: transform 0.5s ease;
+        }
+
+        .founder-photo-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .founder-avatar {
+            width: 100%;
+            min-height: 420px;  
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 3rem;
+        }
+
+        .avatar-circle {
+            width: 120px; 
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B0000, #C8102E);
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(200, 16, 46, 0.3);
+        }
+
+        .avatar-circle i {
+            color: white;
+            width: 50px;
+            height: 50px;
+        }
+
+        .avatar-name {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .floating-stat {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .floating-stat.s1 {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            z-index: 10;
+            animation: floatAnim 4s ease-in-out infinite;
+        }
+
+        .floating-stat.s2 {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            z-index: 10;
+            animation: floatAnim 4s ease-in-out infinite reverse;
+        }
+
+        .stat-val {
+            font-family: 'Clash Display', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-mid);
+            font-weight: 600;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ─── TIMELINE SECTION ─── */
+        #timeline {
+            background: white;
+            position: relative;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #FFEBEE;
+            transform: translateX(-50%);
+        }
+
+        .timeline-line-progress {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            background: var(--red);
+            transform: translateX(-50%);
+            height: 0;
+            transition: height 0.1s linear;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 100%;
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-card {
+            width: 45%;
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .timeline-item:nth-child(odd) { justify-content: flex-start; }
+        .timeline-item:nth-child(even) { justify-content: flex-end; }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 40px;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border: 4px solid var(--red);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: var(--red);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-card h3 i {
+            color: var(--red);
+            font-size: 1.2rem;
+        }
+
+        .timeline-card p {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+        }
+
+        .timeline-item.reveal-left { transform: translateX(-50px); opacity: 0; }
+        .timeline-item.reveal-right { transform: translateX(50px); opacity: 0; }
+        .timeline-item.visible { transform: translateX(0); opacity: 1; }
+
+        /* ─── MISSION & VALUES ─── */
+        #mission {
+            background: #FFF5F5;
+        }
+
+        .mission-quote {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 100px;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--text-mid);
+            position: relative;
+        }
+
+        .mission-quote span {
+            color: var(--red);
+            font-size: 4rem;
+            position: absolute;
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .q-left { top: -20px; left: -40px; }
+        .q-right { bottom: -60px; right: -40px; }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .value-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+        }
+
+        /* ─── TEAM SECTION ─── */
+        #team {
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .team-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--red-light);
+            padding: 5px;
+            transition: border-color 0.3s ease;
+        }
+
+        .team-card:hover .team-photo {
+            border-color: var(--red);
+        }
+
+        .team-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-role {
+            font-size: 0.85rem;
+            color: var(--red);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .team-bio {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            margin-bottom: 1.5rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            color: var(--text-mid);
+            transition: color 0.2s;
+        }
+
+        .team-social a:hover {
+            color: var(--red);
+        }
+
+        /* ─── BOTTOM CTA ─── */
+        #bottom-cta {
+            background: var(--gradient-red);
+            color: white;
+            text-align: center;
+            padding: 120px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta-h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn-cta-primary {
+            background: white;
+            color: var(--red);
+            padding: 16px 40px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 99px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            filter: blur(50px);
+            animation: moveBlob 20s infinite linear;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(-100px, -100px); }
+            50% { transform: translate(100px, 100px); }
+            100% { transform: translate(-100px, -100px); }
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #111;
+            color: white;
+            padding: 80px 5% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .footer-logo-img {
+            mix-blend-mode: screen;
+            height: 44px;
+            width: auto;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-desc {
+            color: #888;
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .footer-col h5 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: #888; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+
+        .footer-bottom {
+            border-top: 1px solid #222;
+            padding-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 992px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-subtext { margin: 0 auto 2rem; }
+            .timeline-line { left: 40px; }
+            .timeline-dot { left: 40px; }
+            .timeline-card { width: calc(100% - 80px); margin-left: 80px !important; }
+            .timeline-item { justify-content: flex-start !important; }
+            .values-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav id="mainNav">
+        <a href="index.html" class="nav-logo">
+            <img src="GoGrowth%20logo.png" alt="GoGrowth" style="height: 38px; width: auto; display: block;">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#features">Features</a></li>
+            <li><a href="index.html#how">How It Works</a></li>
+            <li><a href="index.html#trust">Reviews</a></li>
+            <li><a href="about.html" style="color:var(--red)">About</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta-wrap">
+            <a href="https://wa.me/919000000000" class="nav-cta">Free Demo <i data-lucide="arrow-right"></i></a>
+        </div>
+    </nav>
+
+    <div class="floating-pills" id="floatingPills">
+        <a href="https://wa.me/919000000000" class="floating-pill-btn">Free Demo <i data-lucide="arrow-right"></i></a>
+        <button class="hamburger-pill" onclick="toggleOverlay()">
+            <span></span>
+        </button>
+    </div>
+
+    <!-- ─── HERO ─── -->
+    <section id="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="hero-label reveal">Our Story</span>
+                <h1 class="hero-h1 reveal reveal-delay-1">
+                    We Started Because<br>
+                    <span>We Saw the Problem.</span>
+                </h1>
+                <p class="hero-subtext reveal reveal-delay-2">
+                    Most Hyderabad businesses were losing customers online — not because of their product, but because of these painful gaps: no website, no WhatsApp bot, no Google presence. We decided to fix that.
+                </p>
+                <div class="founded-badge reveal reveal-delay-3">
+                    🗓 Founded in Hyderabad · 2023
+                </div>
+            </div>
+            <div class="hero-visual reveal reveal-delay-2">
+                <div class="founder-photo-wrap">
+                    <div class="founder-avatar">
+                        <div class="avatar-circle">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <span class="avatar-name">Mohammed</span>
+                        <span class="avatar-title" style="font-size: 0.9rem; color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Founder & CEO</span>
+                    </div>
+                    
+                    <div class="floating-stat s1">
+                        <span class="stat-val">50+</span>
+                        <span class="stat-label">Businesses Helped</span>
+                    </div>
+                    <div class="floating-stat s2">
+                        <span class="stat-val">⭐ 4.8</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TIMELINE ─── -->
+    <section id="timeline">
+        <div class="timeline-header">
+            <span class="hero-label reveal">Our Journey</span>
+            <h2 class="hero-h1 reveal">How GoGrowth Came to Life</h2>
+            <p class="hero-subtext reveal" style="margin: 0 auto;">From a simple idea to Hyderabad's most trusted growth partner.</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line">
+                <div class="timeline-line-progress" id="timelineProgress"></div>
+            </div>
+
+            <!-- 2023: The Idea -->
+            <div class="timeline-item reveal reveal-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="year-badge">2023</div>
+                    <h3><i data-lucide="lightbulb"></i> The Idea</h3>
+                    <p>We noticed small businesses in Hyderabad struggling to get online. No affordable solution existed that did everything in one place.</p>
+                </div>
+            </div>
+
+            <!-- 2023: First Client -->
+            <div class="timeline-item reveal reveal-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="year-badge">2023</div>
+                    <h3><i data-lucide="rocket"></i> First Client</h3>
+                    <p>Our first client was a local sweet shop in Dilsukhnagar. We built their website, set up WhatsApp automation, and got them on Google Maps. They saw 2× enquiries in 30 days.</p>
+                </div>
+            </div>
+
+            <!-- 2024: Growing Fast -->
+            <div class="timeline-item reveal reveal-left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="year-badge">2024</div>
+                    <h3><i data-lucide="trending-up"></i> Growing Fast</h3>
+                    <p>Word spread quickly. Within months we were helping gyms, salons, clinics, and restaurants across Hyderabad get online and grow.</p>
+                </div>
+            </div>
+
+            <!-- 2024: Today -->
+            <div class="timeline-item reveal reveal-right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="year-badge">2024</div>
+                    <h3><i data-lucide="award"></i> Today</h3>
+                    <p>50+ businesses. 12+ areas of Hyderabad. One mission — make growing online simple, affordable, and done-for-you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── MISSION & VALUES ─── -->
+    <section id="mission">
+        <div class="timeline-header">
+            <span class="hero-label reveal">Why We Exist</span>
+            <h2 class="hero-h1 reveal">Our Mission & Values</h2>
+        </div>
+
+        <div class="mission-quote reveal">
+            <span class="q-left">“</span>
+            To make powerful digital tools accessible to every small business in Hyderabad — without the tech headache.
+            <span class="q-right">”</span>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card reveal">
+                <i class="value-icon" data-lucide="settings"></i>
+                <h4>Done For You</h4>
+                <p>We don't just give you tools — we set everything up so you don't have to.</p>
+            </div>
+            <div class="value-card reveal">
+                <i class="value-icon" data-lucide="smartphone"></i>
+                <h4>Mobile First</h4>
+                <p>Everything we build works perfectly on your smartphone. No laptop needed.</p>
+            </div>
+            <div class="value-card reveal">
+                <i class="value-icon" data-lucide="bar-chart-3"></i>
+                <h4>Real Results</h4>
+                <p>We measure success by your enquiries and growth — not vanity metrics.</p>
+            </div>
+            <div class="value-card reveal">
+                <i class="value-icon" data-lucide="handshake"></i>
+                <h4>Always With You</h4>
+                <p>We don't disappear after setup. Monthly check-ins, ongoing support, always available.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TEAM ─── -->
+    <section id="team">
+        <div class="timeline-header">
+            <span class="hero-label reveal">The Team</span>
+            <h2 class="hero-h1 reveal">The People Behind GoGrowth</h2>
+            <p class="hero-subtext reveal" style="margin: 0 auto;">Small team. Big results.</p>
+        </div>
+
+        <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card reveal">
+                <div class="team-photo">
+                    <img src="founder_avatar.png" alt="Mohammed">
+                </div>
+                <h4 class="team-name">Mohammed</h4>
+                <span class="team-role">Founder & CEO</span>
+                <p class="team-bio">Hyderabad local. Passionate about helping small businesses grow online.</p>
+                <div class="team-social">
+                    <a href="#"><i data-lucide="linkedin"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+            <!-- Member 2 -->
+            <div class="team-card reveal">
+                <div class="team-photo">
+                    <img src="tech_lead_avatar.png" alt="Tech Lead">
+                </div>
+                <h4 class="team-name">Arjun S.</h4>
+                <span class="team-role">Tech & Website Lead</span>
+                <p class="team-bio">Builds fast, beautiful websites that rank on Google and convert visitors.</p>
+                <div class="team-social">
+                    <a href="#"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            <!-- Member 3 -->
+            <div class="team-card reveal">
+                <div class="team-photo">
+                    <img src="whatsapp_expert_avatar.png" alt="WhatsApp Expert">
+                </div>
+                <h4 class="team-name">Zara K.</h4>
+                <span class="team-role">WhatsApp & Automation</span>
+                <p class="team-bio">Sets up bots that reply, follow up, and sell — even at 2am.</p>
+                <div class="team-social">
+                    <a href="#"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── BOTTOM CTA ─── -->
+    <section id="bottom-cta">
+        <div class="cta-blob" style="top:-100px; left:-100px;"></div>
+        <div class="cta-blob" style="bottom:-100px; right:-100px;"></div>
+        <div class="cta-content">
+            <h2 class="cta-h2 reveal">Ready to Grow Your Business?</h2>
+            <p class="cta-p reveal">Join 50+ Hyderabad businesses already growing with GoGrowth.</p>
+            <div class="cta-btns reveal">
+                <a href="https://wa.me/919000000000" class="btn-cta-primary">Get Free Demo →</a>
+                <a href="index.html#features" class="btn-cta-secondary">See Our Work ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html">
+                    <img src="GoGrowth%20logo.png" alt="GoGrowth" class="footer-logo-img">
+                </a>
+                <p class="footer-desc">Your Tech & AI Partner for business growth in Hyderabad. We make digital simple, powerful, and accessible.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html#features">Website Setup</a></li>
+                    <li><a href="index.html#features">Google Business</a></li>
+                    <li><a href="index.html#features">WhatsApp Automation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="index.html#trust">Reviews</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/919000000000">WhatsApp Us</a></li>
+                    <li><a href="mailto:hello@gogrowth.in">hello@gogrowth.in</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 GoGrowth. All rights reserved. | Hyderabad, Telangana.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar Scroll Logic
+        (function() {
+            const nav = document.getElementById('mainNav');
+            const floatingPills = document.getElementById('floatingPills');
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('nav-scrolled');
+                } else {
+                    nav.classList.remove('nav-scrolled');
+                }
+
+                if (window.scrollY > 300) {
+                    if (window.scrollY > lastScrollY) {
+                        nav.classList.add('nav-hidden');
+                        floatingPills.classList.add('visible');
+                    } else {
+                        nav.classList.remove('nav-hidden');
+                        floatingPills.classList.remove('visible');
+                    }
+                } else {
+                    nav.classList.remove('nav-hidden');
+                    floatingPills.classList.remove('visible');
+                }
+                lastScrollY = window.scrollY;
+
+                // Timeline Progress
+                const timeline = document.getElementById('timeline');
+                const progress = document.getElementById('timelineProgress');
+                if (timeline) {
+                    const rect = timeline.getBoundingClientRect();
+                    const winHeight = window.innerHeight;
+                    const scrolled = winHeight - rect.top;
+                    const total = rect.height;
+                    let p = (scrolled / total) * 100;
+                    p = Math.max(0, Math.min(100, p));
+                    progress.style.height = p + '%';
+                }
+            });
+        })();
+
+        // Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
